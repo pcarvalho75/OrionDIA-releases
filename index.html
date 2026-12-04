@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orion alpha 1.0.0.0 — DIA proteomics search engine</title>
+<meta name="description" content="Orion identifies and quantifies peptides and protein groups from DIA mass-spectrometry data. Download Orion alpha 1.0.0.0 for Windows.">
+<style>
+:root {
+  --space: #000814; --navy: #00163F; --ink: #FFFFFF; --soft: #B1C5DC; --info: #B9DDFF; --cyan: #0AFAFE;
+  --meridian: #FFD27A; --line: #29405C; --panel: rgba(9, 25, 48, .62); --edge: #638098;
+  --display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--space); }
+body {
+  margin: 0; min-height: 100vh; color: var(--soft); font: 17px/1.6 var(--body); overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 34% 24% at 22% 62%, rgba(255, 143, 143, .10), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 14% 78%, rgba(111, 227, 181, .08), transparent 70%),
+    radial-gradient(ellipse 50% 30% at 62% 34%, rgba(127, 178, 255, .11), transparent 72%),
+    radial-gradient(ellipse 30% 20% at 86% 14%, rgba(10, 250, 254, .06), transparent 70%),
+    radial-gradient(ellipse 22% 22% at 12% 10%, rgba(255, 122, 69, .08), transparent 70%),
+    linear-gradient(135deg, #00050D, #00163F);
+  background-attachment: fixed;
+}
+.sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.sky::before { content: ""; position: absolute; left: -25%; top: 18%; width: 150%; height: 64%; transform: rotate(-21deg); filter: blur(10px);
+  background:
+    radial-gradient(ellipse 16% 30% at 18% 50%, rgba(111, 227, 181, .16), transparent 70%),
+    radial-gradient(ellipse 20% 34% at 34% 54%, rgba(255, 143, 143, .13), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 58% 48%, rgba(127, 178, 255, .18), transparent 72%),
+    radial-gradient(ellipse 22% 30% at 82% 46%, rgba(10, 250, 254, .09), transparent 70%),
+    radial-gradient(ellipse 60% 26% at 50% 50%, rgba(0, 22, 63, .55), transparent 75%); }
+.stars { position: absolute; top: 0; left: 0; width: 1px; height: 1px; border-radius: 50%; background: transparent; }
+.stars::after { content: ""; position: absolute; top: 1400px; left: 0; width: inherit; height: inherit; border-radius: 50%; box-shadow: inherit; }
+.far { box-shadow: 663px 308px #D8EBFF,1333px 98px #E1F4FF,1681px 1097px #E1F4FF,748px 1193px #E1F4FF,1863px 1039px #B9DDFF,76px 176px #D8EBFF,856px 143px #B9DDFF,185px 1128px #D8EBFF,121px 1158px #E1F4FF,1940px 457px #E1F4FF,1181px 1199px #D8EBFF,101px 452px #E1F4FF,1140px 272px #A4B8E6,858px 295px #E1F4FF,1169px 631px #B9DDFF,211px 1191px #B9DDFF,762px 199px #E1F4FF,1155px 122px #B9DDFF,1016px 1393px #D8EBFF,1591px 643px #D8EBFF,1199px 928px #A4B8E6,613px 508px #B9DDFF,1431px 499px #E1F4FF,1176px 614px #D8EBFF,1792px 703px #D8EBFF,589px 1247px #E1F4FF,241px 1048px #D8EBFF,337px 700px #B9DDFF,1911px 1001px #D8EBFF,80px 1368px #E1F4FF,1565px 1142px #A4B8E6,696px 717px #D8EBFF,1187px 934px #E1F4FF,1720px 191px #A4B8E6,970px 1360px #E1F4FF,124px 634px #D8EBFF,582px 790px #A4B8E6,46px 945px #A4B8E6,344px 1251px #E1F4FF,1011px 120px #B9DDFF,1573px 588px #B9DDFF,1512px 507px #D8EBFF,800px 1016px #E1F4FF,340px 919px #D8EBFF,1125px 569px #B9DDFF,1677px 881px #A4B8E6,1446px 850px #A4B8E6,1398px 779px #B9DDFF,309px 169px #B9DDFF,309px 475px #B9DDFF,24px 993px #B9DDFF,538px 577px #E1F4FF,298px 858px #A4B8E6,1248px 1159px #A4B8E6,1951px 257px #E1F4FF,935px 1393px #D8EBFF,815px 817px #D8EBFF,212px 986px #D8EBFF,127px 390px #E1F4FF,427px 902px #B9DDFF,225px 696px #E1F4FF,209px 0px #B9DDFF,1098px 207px #A4B8E6,1256px 52px #E1F4FF,1790px 425px #D8EBFF,304px 1299px #A4B8E6,1956px 711px #A4B8E6,971px 251px #E1F4FF,1738px 999px #D8EBFF,983px 990px #A4B8E6,175px 295px #E1F4FF,1535px 701px #A4B8E6,980px 330px #E1F4FF,420px 1081px #A4B8E6,300px 1112px #E1F4FF,1552px 1081px #A4B8E6,1316px 186px #A4B8E6,1061px 751px #B9DDFF,728px 456px #A4B8E6,1303px 456px #B9DDFF,1650px 490px #D8EBFF,1515px 464px #B9DDFF,1060px 1009px #A4B8E6,1497px 59px #E1F4FF,1618px 572px #D8EBFF,530px 396px #A4B8E6,915px 715px #A4B8E6,164px 451px #E1F4FF,464px 962px #B9DDFF,691px 418px #D8EBFF,1278px 1249px #E1F4FF,981px 1337px #A4B8E6,1637px 1317px #E1F4FF,1709px 1352px #E1F4FF,1863px 795px #B9DDFF,979px 365px #D8EBFF,1616px 1302px #A4B8E6,177px 810px #D8EBFF,822px 173px #B9DDFF,348px 260px #E1F4FF,309px 1209px #D8EBFF,1651px 1343px #B9DDFF,1252px 1220px #D8EBFF,1346px 717px #B9DDFF,1123px 1122px #B9DDFF,43px 29px #E1F4FF,1078px 285px #D8EBFF,1785px 398px #B9DDFF,57px 515px #B9DDFF,599px 1026px #B9DDFF,1564px 1201px #A4B8E6,531px 1114px #D8EBFF,1708px 268px #E1F4FF,1863px 724px #D8EBFF,1356px 1194px #D8EBFF,1693px 1027px #B9DDFF,1089px 310px #E1F4FF,1787px 901px #B9DDFF,1246px 8px #B9DDFF,352px 289px #D8EBFF,1267px 246px #E1F4FF,667px 1397px #D8EBFF,1606px 217px #E1F4FF,508px 391px #A4B8E6,86px 200px #D8EBFF,1150px 57px #E1F4FF,907px 666px #B9DDFF,1418px 567px #D8EBFF,1040px 1092px #D8EBFF,1039px 507px #A4B8E6,1889px 1145px #B9DDFF,1720px 916px #B9DDFF,853px 249px #D8EBFF,905px 647px #E1F4FF,1374px 492px #D8EBFF,149px 435px #A4B8E6,1605px 250px #B9DDFF,1924px 1317px #A4B8E6,292px 518px #B9DDFF,1981px 957px #B9DDFF,1529px 192px #D8EBFF,1812px 997px #B9DDFF,1367px 458px #B9DDFF,1446px 883px #D8EBFF,694px 862px #B9DDFF,730px 652px #E1F4FF,1478px 749px #E1F4FF,692px 1134px #D8EBFF,902px 37px #D8EBFF,678px 1059px #A4B8E6,1049px 131px #E1F4FF,1881px 468px #E1F4FF,172px 543px #A4B8E6,81px 371px #A4B8E6,1547px 265px #D8EBFF,1739px 1384px #A4B8E6,831px 305px #D8EBFF,1434px 669px #E1F4FF,571px 117px #B9DDFF,871px 148px #A4B8E6,1921px 34px #E1F4FF,1641px 533px #E1F4FF,1245px 455px #E1F4FF,541px 249px #D8EBFF,23px 694px #D8EBFF,1897px 548px #B9DDFF,88px 1079px #B9DDFF,1921px 224px #B9DDFF,536px 103px #B9DDFF,413px 638px #A4B8E6,1087px 421px #A4B8E6,912px 1024px #B9DDFF,554px 710px #E1F4FF,512px 75px #E1F4FF,37px 1035px #B9DDFF,1053px 972px #B9DDFF,1914px 915px #E1F4FF,1348px 1331px #D8EBFF,1344px 1013px #D8EBFF,1987px 1037px #A4B8E6,1408px 440px #B9DDFF,701px 406px #B9DDFF,828px 711px #E1F4FF,1714px 265px #E1F4FF,144px 1280px #A4B8E6,882px 334px #E1F4FF,173px 1362px #D8EBFF,1782px 1036px #A4B8E6,1226px 496px #A4B8E6,92px 940px #B9DDFF,322px 550px #D8EBFF,7px 539px #A4B8E6,1969px 673px #A4B8E6,500px 70px #A4B8E6,446px 730px #B9DDFF,2px 686px #D8EBFF,171px 972px #A4B8E6,1029px 1343px #B9DDFF,508px 1033px #E1F4FF,186px 541px #E1F4FF,294px 818px #E1F4FF,806px 46px #A4B8E6,623px 1289px #B9DDFF,173px 1199px #B9DDFF,1346px 1221px #D8EBFF,1565px 667px #D8EBFF,306px 581px #B9DDFF,89px 1050px #D8EBFF,1502px 1035px #B9DDFF,1863px 1072px #E1F4FF,1692px 1196px #B9DDFF,174px 63px #E1F4FF,272px 1304px #A4B8E6,1965px 214px #D8EBFF,1711px 924px #E1F4FF,1285px 38px #B9DDFF,1002px 540px #E1F4FF,935px 143px #E1F4FF,1350px 1077px #E1F4FF,1527px 970px #A4B8E6,1657px 152px #A4B8E6,480px 420px #B9DDFF,1515px 1331px #D8EBFF,1011px 783px #E1F4FF,981px 588px #E1F4FF,1263px 1295px #B9DDFF,158px 1228px #B9DDFF,679px 520px #A4B8E6,1272px 1162px #B9DDFF,25px 987px #E1F4FF,994px 550px #E1F4FF,1417px 445px #D8EBFF,595px 1057px #A4B8E6,951px 954px #D8EBFF,1571px 242px #B9DDFF,638px 175px #D8EBFF,35px 593px #D8EBFF,156px 1037px #D8EBFF,550px 792px #B9DDFF,1877px 431px #E1F4FF,1190px 184px #B9DDFF,1530px 1073px #A4B8E6,1951px 736px #B9DDFF,1235px 1293px #A4B8E6,1816px 230px #A4B8E6,473px 1019px #D8EBFF,807px 50px #B9DDFF,7px 1006px #D8EBFF,830px 618px #B9DDFF,852px 704px #D8EBFF,647px 247px #A4B8E6,3px 664px #A4B8E6,1718px 815px #E1F4FF,1924px 400px #E1F4FF,1846px 593px #A4B8E6,762px 133px #D8EBFF,799px 1206px #E1F4FF,738px 876px #A4B8E6,1749px 98px #A4B8E6,208px 105px #A4B8E6,1300px 304px #B9DDFF,1988px 544px #D8EBFF,1046px 646px #B9DDFF,1583px 764px #D8EBFF,1810px 59px #D8EBFF,1870px 1134px #B9DDFF,1473px 165px #E1F4FF,1911px 841px #D8EBFF,1259px 283px #A4B8E6,994px 100px #B9DDFF,349px 967px #D8EBFF,703px 577px #A4B8E6,523px 1336px #A4B8E6,831px 1343px #B9DDFF,616px 989px #D8EBFF,245px 342px #B9DDFF,153px 425px #D8EBFF,1127px 450px #D8EBFF,1856px 681px #D8EBFF,875px 285px #B9DDFF,499px 185px #B9DDFF,700px 1138px #E1F4FF,653px 489px #A4B8E6,529px 1166px #B9DDFF,1817px 41px #D8EBFF,784px 847px #B9DDFF,771px 553px #A4B8E6,1540px 127px #D8EBFF,568px 1176px #A4B8E6,257px 1030px #B9DDFF,189px 555px #B9DDFF,787px 818px #D8EBFF,884px 639px #E1F4FF,260px 66px #D8EBFF,1453px 969px #D8EBFF,0px 149px #D8EBFF,1905px 1081px #D8EBFF,1991px 919px #B9DDFF,1603px 223px #B9DDFF,316px 311px #E1F4FF,1928px 1325px #D8EBFF,174px 1129px #E1F4FF,2px 257px #B9DDFF,1166px 76px #A4B8E6,1971px 262px #A4B8E6,1081px 1303px #D8EBFF,1430px 229px #E1F4FF,144px 615px #B9DDFF,794px 534px #B9DDFF,1618px 1230px #E1F4FF,21px 1100px #A4B8E6,943px 570px #A4B8E6,1320px 496px #D8EBFF,1077px 480px #B9DDFF,59px 843px #A4B8E6,113px 44px #B9DDFF,1020px 1381px #D8EBFF,166px 526px #B9DDFF,1366px 869px #A4B8E6,464px 1009px #E1F4FF,1425px 692px #D8EBFF,742px 1397px #D8EBFF,405px 13px #A4B8E6,1513px 1033px #E1F4FF,420px 1015px #B9DDFF,638px 397px #B9DDFF,952px 453px #A4B8E6,1557px 604px #E1F4FF,1949px 1277px #D8EBFF,1249px 383px #B9DDFF,993px 854px #E1F4FF,1943px 1218px #B9DDFF,1888px 805px #E1F4FF,436px 48px #B9DDFF,850px 106px #E1F4FF,377px 805px #D8EBFF,1839px 643px #E1F4FF,162px 339px #A4B8E6,390px 379px #D8EBFF,65px 638px #D8EBFF,1718px 765px #A4B8E6,906px 346px #E1F4FF,5px 160px #A4B8E6,165px 719px #D8EBFF,1956px 253px #B9DDFF,778px 730px #A4B8E6,1683px 885px #E1F4FF,100px 969px #B9DDFF,763px 1109px #D8EBFF,395px 662px #A4B8E6,1510px 971px #E1F4FF,1293px 841px #B9DDFF,1662px 1280px #D8EBFF,83px 769px #E1F4FF,950px 128px #E1F4FF,526px 399px #E1F4FF,1840px 1240px #A4B8E6,743px 557px #A4B8E6,1961px 1263px #E1F4FF,536px 648px #A4B8E6,609px 7px #E1F4FF,49px 478px #E1F4FF,973px 953px #D8EBFF,1617px 514px #D8EBFF,1668px 1010px #B9DDFF,1900px 1016px #B9DDFF,17px 621px #B9DDFF,1243px 483px #A4B8E6,1763px 654px #D8EBFF,741px 1220px #E1F4FF,1048px 404px #D8EBFF,1541px 327px #B9DDFF,835px 132px #E1F4FF,986px 1131px #A4B8E6,329px 873px #E1F4FF,147px 542px #E1F4FF,426px 197px #D8EBFF,1020px 915px #B9DDFF,479px 272px #D8EBFF,943px 1270px #B9DDFF,1531px 1102px #E1F4FF,1596px 601px #A4B8E6,572px 1160px #A4B8E6,763px 520px #A4B8E6,407px 899px #B9DDFF,380px 502px #B9DDFF,314px 576px #B9DDFF,668px 132px #D8EBFF,515px 503px #B9DDFF,1330px 205px #D8EBFF,75px 209px #E1F4FF,972px 473px #D8EBFF,1872px 765px #E1F4FF,1795px 601px #B9DDFF,244px 103px #B9DDFF,1229px 1194px #B9DDFF,1904px 153px #A4B8E6,1049px 364px #D8EBFF,1235px 532px #E1F4FF,216px 1305px #A4B8E6,445px 76px #A4B8E6,696px 289px #E1F4FF,417px 522px #E1F4FF,1227px 1334px #B9DDFF,1668px 23px #A4B8E6,837px 1389px #A4B8E6,379px 1271px #A4B8E6,159px 416px #E1F4FF,1628px 1015px #D8EBFF,129px 835px #E1F4FF,1629px 809px #B9DDFF,1309px 1093px #E1F4FF,1337px 335px #D8EBFF,1424px 555px #D8EBFF,580px 1367px #A4B8E6,855px 105px #A4B8E6,1526px 1160px #A4B8E6,848px 852px #E1F4FF,1769px 745px #B9DDFF,800px 829px #B9DDFF; opacity: .8; animation: drift 240s linear infinite; }
+.mid { width: 1.8px; height: 1.8px; box-shadow: 1929px 12px #D8EBFF,1846px 320px #D8EBFF,232px 185px #D8EBFF,1183px 746px #D8EBFF,1583px 332px #B9DDFF,30px 105px #B9DDFF,1312px 812px #E1F4FF,1173px 1274px #A4B8E6,1509px 1033px #B9DDFF,298px 712px #A4B8E6,331px 1067px #B9DDFF,1895px 137px #E1F4FF,785px 1004px #B9DDFF,617px 259px #E1F4FF,1997px 988px #A4B8E6,109px 1244px #D8EBFF,176px 1270px #B9DDFF,1311px 454px #D8EBFF,1258px 401px #D8EBFF,374px 1157px #B9DDFF,85px 818px #B9DDFF,785px 735px #E1F4FF,306px 505px #B9DDFF,84px 1151px #E1F4FF,1367px 663px #E1F4FF,798px 1227px #D8EBFF,1126px 1284px #A4B8E6,1329px 860px #A4B8E6,1193px 510px #D8EBFF,797px 1349px #A4B8E6,915px 1031px #D8EBFF,366px 47px #E1F4FF,1267px 1002px #D8EBFF,481px 915px #D8EBFF,1713px 367px #D8EBFF,819px 219px #E1F4FF,263px 734px #D8EBFF,748px 187px #D8EBFF,1032px 1044px #E1F4FF,83px 1303px #B9DDFF,168px 642px #E1F4FF,111px 1032px #D8EBFF,1336px 278px #E1F4FF,1755px 135px #E1F4FF,396px 269px #D8EBFF,589px 338px #B9DDFF,134px 718px #A4B8E6,325px 663px #A4B8E6,1853px 934px #B9DDFF,520px 1028px #D8EBFF,426px 1212px #A4B8E6,1261px 1036px #B9DDFF,653px 762px #E1F4FF,407px 372px #D8EBFF,330px 1303px #A4B8E6,1391px 671px #D8EBFF,345px 541px #E1F4FF,1573px 1086px #E1F4FF,1303px 736px #D8EBFF,1137px 1067px #E1F4FF,516px 1097px #D8EBFF,1511px 760px #A4B8E6,769px 755px #B9DDFF,737px 677px #E1F4FF,905px 471px #B9DDFF,1260px 98px #A4B8E6,1679px 1056px #A4B8E6,635px 1309px #A4B8E6,1501px 3px #E1F4FF,453px 305px #A4B8E6,1261px 1281px #D8EBFF,855px 1049px #A4B8E6,1834px 97px #B9DDFF,1000px 465px #E1F4FF,45px 111px #E1F4FF,1161px 726px #A4B8E6,217px 1071px #A4B8E6,1093px 459px #D8EBFF,1195px 616px #B9DDFF,418px 750px #D8EBFF,324px 275px #E1F4FF,1918px 498px #B9DDFF,923px 196px #E1F4FF,1307px 296px #A4B8E6,823px 541px #E1F4FF,114px 1320px #A4B8E6,1217px 1322px #D8EBFF,1232px 1060px #D8EBFF,508px 338px #E1F4FF,90px 126px #E1F4FF,831px 380px #B9DDFF,326px 119px #E1F4FF,25px 1254px #B9DDFF,291px 846px #B9DDFF,1061px 1245px #D8EBFF,1665px 1255px #B9DDFF,1041px 633px #E1F4FF,614px 1281px #E1F4FF,1821px 978px #E1F4FF,768px 894px #D8EBFF,164px 1342px #D8EBFF,359px 462px #E1F4FF,535px 475px #E1F4FF,252px 687px #A4B8E6,1457px 107px #A4B8E6,1302px 1134px #D8EBFF,1404px 1071px #A4B8E6,605px 1314px #B9DDFF,174px 1039px #E1F4FF,347px 533px #B9DDFF,1723px 415px #B9DDFF,1528px 669px #B9DDFF,1802px 796px #A4B8E6,1231px 489px #D8EBFF,1858px 1291px #D8EBFF,966px 1086px #E1F4FF,1756px 54px #D8EBFF,1957px 478px #A4B8E6,1616px 434px #D8EBFF,1275px 1198px #E1F4FF,1157px 351px #B9DDFF,67px 55px #E1F4FF,218px 1273px #B9DDFF,706px 290px #E1F4FF,63px 85px #B9DDFF,1418px 1317px #E1F4FF,1427px 138px #E1F4FF,134px 1209px #A4B8E6,408px 1093px #E1F4FF,1801px 786px #E1F4FF,504px 421px #B9DDFF,229px 69px #E1F4FF,1944px 1298px #E1F4FF,1689px 1293px #A4B8E6,977px 204px #B9DDFF,200px 1323px #B9DDFF,603px 653px #A4B8E6,867px 534px #E1F4FF,718px 525px #A4B8E6,99px 753px #A4B8E6; opacity: .9; animation: drift 160s linear infinite, twinkle 6s ease-in-out infinite alternate; }
+.near { width: 2.4px; height: 2.4px; box-shadow: 1575px 1232px #D8EBFF,1743px 589px #E1F4FF,1615px 845px #E1F4FF,893px 1062px #E1F4FF,710px 960px #E1F4FF,1101px 1159px #B9DDFF,1463px 186px #A4B8E6,348px 893px #E1F4FF,1072px 413px #A4B8E6,1560px 110px #E1F4FF,712px 1005px #E1F4FF,1006px 377px #D8EBFF,1213px 711px #A4B8E6,1183px 325px #A4B8E6,1669px 439px #B9DDFF,1020px 339px #E1F4FF,1922px 1303px #E1F4FF,1004px 1149px #E1F4FF,1286px 668px #A4B8E6,194px 821px #D8EBFF,1826px 176px #D8EBFF,1819px 1322px #E1F4FF,761px 422px #A4B8E6,539px 876px #B9DDFF,776px 1291px #B9DDFF,1933px 943px #B9DDFF,1088px 1216px #E1F4FF,713px 1191px #A4B8E6,1068px 318px #D8EBFF,1355px 1134px #A4B8E6,347px 948px #D8EBFF,1411px 526px #B9DDFF,258px 684px #D8EBFF,1316px 487px #B9DDFF,547px 617px #B9DDFF,1481px 319px #B9DDFF,1481px 668px #A4B8E6,329px 483px #A4B8E6,1957px 387px #A4B8E6,1997px 208px #B9DDFF,1970px 1347px #E1F4FF,400px 786px #B9DDFF,303px 618px #A4B8E6,890px 560px #B9DDFF,223px 1306px #E1F4FF,575px 422px #D8EBFF; animation: drift 110s linear infinite, twinkle 4.4s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateY(-1400px); } to { transform: translateY(0); } }
+@keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+main { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 56px 28px 40px; }
+.hero { display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: 40px; align-items: center; min-height: min(70vh, 640px); }
+.mark { width: 100%; height: auto; filter: drop-shadow(0 0 18px rgba(10, 250, 254, .18)); }
+.halo { animation-name: breathe; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-direction: alternate; }
+@keyframes breathe { from { opacity: .8; } to { opacity: 1; } }
+h1 { margin: 0; font: 600 clamp(56px, 9vw, 104px)/1 var(--display); letter-spacing: .04em; color: var(--ink);
+  background: linear-gradient(180deg, var(--ink), var(--info)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 28px rgba(10, 250, 254, .18); }
+h1 .edition { font-weight: 300; font-size: .44em; letter-spacing: .03em; margin-left: .3em; background: none; -webkit-text-fill-color: var(--cyan); color: var(--cyan); }
+.rule { height: 5px; margin: 18px 0 14px; max-width: 520px; border-top: 3px solid #D9F6FF; border-bottom: 1.5px solid var(--cyan); border-radius: 2px; opacity: .9; }
+.tagline { margin: 0 0 28px; font-size: 20px; color: var(--info); max-width: 34em; }
+.download { display: inline-flex; flex-direction: column; gap: 2px; padding: 16px 30px 14px; border-radius: 12px; text-decoration: none;
+  color: #001018; background: linear-gradient(180deg, #6FFCFE, var(--cyan)); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset, 0 0 32px rgba(10, 250, 254, .35);
+  font: 600 22px/1.2 var(--display); transition: transform .15s ease, box-shadow .15s ease; }
+.download small { font: 400 14px/1.3 var(--body); color: #04353A; }
+.download:hover, .download:focus-visible { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 255, 255, .55) inset, 0 0 44px rgba(10, 250, 254, .55); }
+.download:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.download.soon { cursor: default; opacity: .8; }
+.download.soon:hover { transform: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset, 0 0 32px rgba(10, 250, 254, .35); }
+.meta { margin-top: 12px; font-size: 14px; color: var(--soft); }
+section { margin-top: 72px; }
+h2 { margin: 0 0 22px; font: 600 30px/1.2 var(--display); color: var(--ink); letter-spacing: .02em; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; backdrop-filter: blur(3px); }
+.placeholder { border-style: dashed; border-color: var(--meridian); color: var(--meridian); }
+.flow { list-style: none; margin: 0; padding: 0 0 0 46px; position: relative; max-width: 760px; }
+.flow::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 2px;
+  background: linear-gradient(180deg, #FFD49A, var(--cyan) 55%, #1C8FFF); box-shadow: 0 0 12px rgba(10, 250, 254, .45); }
+.step { position: relative; margin: 0 0 18px; padding: 16px 20px 14px 58px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+.step h3 { margin: 0 0 4px; font: 600 19px/1.3 var(--display); color: var(--ink); }
+.step p { margin: 0; }
+.node { position: absolute; left: -38px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 0 0 3px rgba(10, 250, 254, .35), 0 0 16px 4px rgba(185, 221, 255, .7);
+  animation: shimmer 3.6s ease-in-out infinite; }
+@keyframes shimmer {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(10, 250, 254, .30), 0 0 14px 3px rgba(185, 221, 255, .55); }
+  50% { transform: scale(1.18); box-shadow: 0 0 0 4px rgba(10, 250, 254, .60), 0 0 26px 9px rgba(185, 221, 255, .95), 0 0 44px 14px rgba(10, 250, 254, .25); }
+}
+@property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.partners { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 22px; padding: 14px 30px;
+  border: 1.5px solid transparent; border-radius: 18px;
+  background: linear-gradient(rgba(4, 14, 36, .82), rgba(4, 14, 36, .82)) padding-box,
+    conic-gradient(from var(--spin), rgba(111, 227, 181, .55), rgba(255, 143, 143, .5), rgba(127, 178, 255, .6), rgba(10, 250, 254, .5), rgba(111, 227, 181, .55)) border-box;
+  animation: spin 16s linear infinite; }
+@keyframes spin { to { --spin: 360deg; } }
+.partner { position: relative; display: block; line-height: 0; border-radius: 10px; }
+.partner::before { content: ""; position: absolute; inset: -10px -14px; border-radius: 18px; opacity: 0; transition: opacity .25s ease;
+  background: radial-gradient(closest-side, rgba(185, 221, 255, .28), rgba(10, 250, 254, .10) 60%, transparent); }
+.partner:hover::before, .partner:focus-visible::before { opacity: 1; }
+.partner:focus-visible { outline: 2px solid var(--info); outline-offset: 6px; }
+.partner img { position: relative; display: block; }
+.crop { position: relative; display: block; overflow: hidden; }
+.crop img { max-width: none; }
+.fiocruz { width: 122px; aspect-ratio: 2899 / 813; }
+.fiocruz img { width: 121.01%; margin: -28.77% 0 0 -10.90%; }
+.araucaria { width: 84px; aspect-ratio: 1182 / 716; }
+.araucaria img { width: 119.97%; margin: -9.98% 0 0 -9.98%; }
+.napi img { width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(99, 128, 152, .45); }
+.ucsd img { width: 150px; height: auto; }
+.cnpq img { width: 104px; height: auto; }
+.support { font: 500 11px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); opacity: .8; white-space: nowrap; }
+.partner::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translate(-50%, 4px); width: max-content;
+  max-width: 260px; padding: 7px 11px; border-radius: 9px; background: rgba(9, 25, 48, .96); border: 1px solid var(--edge); color: var(--ink);
+  font: 400 13px/1.35 var(--body); text-align: center; white-space: normal; opacity: 0; pointer-events: none; z-index: 5;
+  box-shadow: 0 0 18px rgba(10, 250, 254, .18); transition: opacity .18s ease, transform .18s ease; }
+.partner:hover::after, .partner:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.number { position: absolute; left: 18px; top: 15px; font: 600 22px/1 var(--display); color: var(--cyan); }
+mark.check { background: none; color: var(--meridian); font: 600 13px/1 var(--body); letter-spacing: .06em; margin-left: .6em; vertical-align: middle; }
+.requirements { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.requirements li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+.differs { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.platforms { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.requirements .sub { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+.requirements .sub li { background: none; border: 0; border-radius: 0; padding: 0 0 0 14px; position: relative; }
+.requirements .sub li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+.requirements .sub b { color: var(--ink); font-weight: 600; }
+.requirements strong { display: block; color: var(--ink); font: 600 16px/1.3 var(--display); margin-bottom: 4px; }
+footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 36px; font-size: 14px; color: var(--edge); }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; text-align: center; } .mark { max-width: 220px; margin: 0 auto; } .rule { margin-left: auto; margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .stars, .stars::after, .halo, .node, .partners { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars far"></div><div class="stars mid"></div><div class="stars near"></div></div>
+<main>
+  <header class="hero">
+    <svg class="mark" viewBox="-45 -45 500 600" role="img" aria-label="The Orion logo: the constellation Orion"><defs><radialGradient id="HaloRigel"><stop offset="0" stop-color="#3FA2FF" stop-opacity="0.416"/><stop offset="0.4" stop-color="#2D98FF" stop-opacity="0.110"/><stop offset="1" stop-color="#1C8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBellatrix"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloMintaka"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnilam"><stop offset="0" stop-color="#8AFCFF" stop-opacity="0.416"/><stop offset="0.4" stop-color="#4AFBFE" stop-opacity="0.118"/><stop offset="1" stop-color="#0AFAFE" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnitak"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloSaiph"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBetelgeuse"><stop offset="0" stop-color="#FFC17D" stop-opacity="0.565"/><stop offset="0.4" stop-color="#FFA15A" stop-opacity="0.157"/><stop offset="1" stop-color="#FF8138" stop-opacity="0.000"/></radialGradient></defs><g><path d="M 58,56 L 128,289 211,271 292,248 376,83 M 128,289 L 49,482 M 292,248 L 363,445" fill="none" stroke="#FFD49A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 115,500 L 128,289 140,500 Z M 279,500 L 292,248 305,500 Z" fill="#E6F1FF"/><path d="M 199,500 L 211,271 224,500 Z" fill="#0AFAFE"/><path d="M 128,289 L 211,271 292,248" fill="none" stroke="#FFD49A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 128,289 L 211,271 292,248" fill="none" stroke="#F0FCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 24,501 H 391" fill="none" stroke="#D9F6FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 24,510 H 391" fill="none" stroke="#0AFAFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle class="halo" style="animation-duration:4.1s;animation-delay:-2.21s" cx="363" cy="445" r="84" fill="url(#HaloRigel)"/><circle class="halo" style="animation-duration:4.7s;animation-delay:-3.34s" cx="376" cy="83" r="76" fill="url(#HaloBellatrix)"/><circle class="halo" style="animation-duration:3.6s;animation-delay:-1.04s" cx="292" cy="248" r="66" fill="url(#HaloMintaka)"/><circle class="halo" style="animation-duration:4.4s;animation-delay:-0.79s" cx="211" cy="271" r="80" fill="url(#HaloAlnilam)"/><circle class="halo" style="animation-duration:3.9s;animation-delay:-3.35s" cx="128" cy="289" r="66" fill="url(#HaloAlnitak)"/><circle class="halo" style="animation-duration:5.0s;animation-delay:-1.85s" cx="49" cy="482" r="74" fill="url(#HaloSaiph)"/><circle class="halo" style="animation-duration:5.3s;animation-delay:-0.00s" cx="58" cy="56" r="90" fill="url(#HaloBetelgeuse)"/></g><g><path d="M 58,15 L 62,49 91,56 62,62 58,96 53,63 25,56 53,50 Z" fill="#FFAC59"/><path d="M 58,30 L 60,52 78,56 60,59 58,83 55,59 37,56 55,53 Z" fill="#FFFFFF"/><path d="M 376,48 L 380,76 407,83 380,89 376,119 371,90 344,83 371,77 Z M 128,252 L 132,282 160,289 132,296 128,325 123,296 95,289 123,283 Z M 292,211 L 297,241 325,248 297,254 292,286 287,255 259,248 287,242 Z M 49,450 L 53,476 78,482 53,488 49,517 44,489 19,482 44,477 Z M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#B9DDFF"/><path d="M 376,62 L 378,80 394,83 378,86 376,104 373,86 356,83 373,80 Z M 128,267 L 130,286 147,289 130,292 128,311 125,292 107,289 125,286 Z M 292,226 L 295,245 312,248 295,251 292,270 289,251 271,248 289,245 Z M 49,462 L 51,479 67,482 51,485 49,503 46,485 30,482 46,479 Z M 363,422 L 366,442 384,445 366,448 363,469 360,448 341,445 360,442 Z" fill="#FFFFFF"/><path d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#1C8FFF"/><path d="M 363,423 L 366,442 384,445 366,448 363,468 360,448 342,445 360,442 Z" fill="#FFFFFF"/><path d="M 211,226 L 216,263 246,271 216,278 211,318 205,279 175,271 205,264 Z" fill="#0AFAFE"/><path d="M 211,246 L 213,268 232,271 213,274 211,298 208,274 189,271 208,268 Z" fill="#FFFFFF"/></g></svg>
+    <div>
+      <h1>Orion<span class="edition">alpha</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="tagline"><b>Orion alpha 1.0.0.0</b> is a DIA proteomics search engine with a desktop program and result browser for Windows. It reads Thermo Orbitrap and Astral RAW files, Bruker timsTOF diaPASEF .d acquisitions and centroided DIA mzML files (for example from Waters Xevo MRT).</p>
+      <a class="download soon" role="link" aria-disabled="true">Coming soon<small>Orion alpha 1.0.0.0 · Windows x64 installer</small></a>
+      <p class="meta">Version 1.0.0.0 · Windows x64</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="how">
+    <h2 id="how">A search in one picture</h2>
+    <ol class="flow">
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.57s;animation-delay:-1.13s"></span><span class="number">1</span><h3>Your data</h3><p>Start with your acquisitions (RAW, .d or mzML) and a compatible spectral library, supplied or predicted from a FASTA.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.94s;animation-delay:-2.26s"></span><span class="number">2</span><h3>Reading</h3><p>Read each acquisition once into a fast spectrum cache.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.31s;animation-delay:-0.19s"></span><span class="number">3</span><h3>Calibration</h3><p>Calibrate mass and retention time for each run, plus ion mobility on timsTOF.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.28s;animation-delay:-1.32s"></span><span class="number">4</span><h3>Scoring</h3><p>Score each candidate precursor in its isolation windows.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.65s;animation-delay:-2.45s"></span><span class="number">5</span><h3>Decision</h3><p>Use learned scores and decoys to control the false discovery rate (FDR).</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.02s;animation-delay:-0.38s"></span><span class="number">6</span><h3>Quantities and protein groups</h3><p>Measure peptide quantities and infer protein groups.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.39s;animation-delay:-1.51s"></span><span class="number">7</span><h3>Across runs (optional)</h3><p>Optionally, Parallax builds a library from first-pass observations and searches each run again, keeping accepted identifications and assessing additions at the same requested FDR.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.36s;animation-delay:-2.64s"></span><span class="number">8</span><h3>One result file</h3><p>Open one result file in the browser and inspect matches in the identification viewer.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="differs">
+    <h2 id="differs">Novelty</h2>
+    <ul class="requirements differs">
+<li><strong>Parallax across runs</strong>Parallax keeps each run’s first-pass identifications and adds cross-run matches only when the receiving run supplies qualifying evidence. You can see which pass identified a peptide and which supplied its abundance, when measured.</li>
+<li><strong>Separate error estimates for Parallax protein groups</strong>Parallax uses peptide evidence from both passes to assess each protein group against its paired decoy. Pairs with at most one distinct peptide sequence on each side get their own error estimate, even when the same peptide was observed repeatedly.</li>
+<li><strong>Decoys matched for fragment overlap</strong>Orion measures how much of a target peptide’s library fragment intensity falls at masses shared with an unrelated peptide of similar precursor mass. It favors the shuffle closest to that overlap, giving the target a decoy that can explain a realistic share of its fragment signal.</li>
+<li><strong>Mobility tolerances from held-out peptides</strong>Orion checks its timsTOF mobility predictions against peptide groups left out of the calibration fit. The resulting tolerance sets the scale for scoring how tightly a candidate’s fragments cluster in mobility.</li>
+<li><strong>A noise threshold for distinguishing fragments</strong>When nearly identical peptides elute together on a mobility-calibrated run, Orion compares the fragment evidence specific to each candidate. That comparison can settle the match only if the difference exceeds the noise estimated from fragments the two candidates share.</li>
+<li><strong>Every identification explained, every protein in 3D</strong>Open any precursor to see why it was accepted: its q-value, PEP, the score families that contributed and how closely the trained networks agreed. Open any protein to see its peptide coverage on a matched AlphaFold or PDB structure, with model confidence and secondary structure.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="requirements">
+    <h2 id="requirements">System requirements</h2>
+    <ul class="requirements platforms">
+      <li><strong>Desktop program</strong>64-bit Windows 10 or 11 (x64); a processor with AVX2 (Intel or AMD, about 2013 or newer); 32&nbsp;GB memory required, 64&nbsp;GB recommended.
+        <ul class="sub">
+          <li><b>GPU (optional):</b> an NVIDIA GPU speeds up library prediction with the CUDA 12.x and cuDNN 9 runtimes, supplied separately. Prediction also runs on the CPU.</li>
+          <li><b>Graphics:</b> DirectX 11 for the identification viewer's 3D view.</li>
+        </ul></li>
+      <li><strong>Search engine on Linux and macOS</strong>Command line only, reading mzML (any vendor can export to it). This release ships the Windows build; the Linux and macOS builds are coming.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="updates">
+    <h2 id="updates">Updates install themselves</h2>
+    <div class="panel">Orion checks for new releases in the background. Choose <b>Install on restart</b> or <b>Later</b>. Updates wait for this installation’s active searches to finish.</div>
+  </section>
+</main>
+<footer>Orion alpha 1.0.0.0 · The package carries its third-party notices.
+  <div><nav class="partners" aria-label="Supporting institutions">
+    <a class="partner" href="https://portal.fiocruz.br" target="_blank" rel="noopener noreferrer" aria-label="Fiocruz, Fundação Oswaldo Cruz: opens fiocruz.br" data-tip="Fiocruz, Fundação Oswaldo Cruz: opens fiocruz.br"><span class="crop fiocruz"><img src="logos/fiocruz.png" alt="Fiocruz"></span></a>
+    <a class="partner cnpq" href="https://www.gov.br/cnpq" target="_blank" rel="noopener noreferrer" aria-label="CNPq, Conselho Nacional de Desenvolvimento Científico e Tecnológico: opens gov.br/cnpq" data-tip="CNPq, Conselho Nacional de Desenvolvimento Científico e Tecnológico: opens gov.br/cnpq"><img src="logos/cnpq.png" alt="CNPq"></a>
+    <a class="partner" href="https://www.fappr.pr.gov.br" target="_blank" rel="noopener noreferrer" aria-label="Fundação Araucária: opens fappr.pr.gov.br" data-tip="Fundação Araucária: opens fappr.pr.gov.br"><span class="crop araucaria"><img src="logos/fundacao-araucaria.png" alt="Fundação Araucária"></span></a>
+    <a class="partner napi" href="https://napiproteomica.com" target="_blank" rel="noopener noreferrer" aria-label="NAPI Proteômica: opens napiproteomica.com" data-tip="NAPI Proteômica: opens napiproteomica.com"><img src="logos/napi-proteomica.jpg" alt="NAPI Proteômica"></a>
+    <a class="partner ucsd" href="https://ucsd.edu" target="_blank" rel="noopener noreferrer" aria-label="UC San Diego: opens ucsd.edu" data-tip="UC San Diego: opens ucsd.edu"><img src="logos/ucsd.png" alt="UC San Diego"></a>
+  </nav></div>
+</footer>
+</body>
+</html>
