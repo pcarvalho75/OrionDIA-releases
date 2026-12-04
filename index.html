@@ -63,6 +63,9 @@ h1 .edition { font-weight: 300; font-size: .44em; letter-spacing: .03em; margin-
 section { margin-top: 72px; }
 h2 { margin: 0 0 22px; font: 600 30px/1.2 var(--display); color: var(--ink); letter-spacing: .02em; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px 28px; backdrop-filter: blur(3px); }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 0 44px rgba(10, 250, 254, .14); }
+.shot figcaption { margin-top: 14px; max-width: 62em; font-size: 15px; line-height: 1.55; color: var(--soft); }
 .placeholder { border-style: dashed; border-color: var(--meridian); color: var(--meridian); }
 .flow { list-style: none; margin: 0; padding: 0 0 0 46px; position: relative; max-width: 760px; }
 .flow::before { content: ""; position: absolute; left: 15px; top: 14px; bottom: 14px; width: 2px;
@@ -159,6 +162,14 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
 <li><strong>A noise threshold for distinguishing fragments</strong>When nearly identical peptides elute together on a mobility-calibrated run, Orion compares the fragment evidence specific to each candidate. That comparison can settle the match only if the difference exceeds the noise estimated from fragments the two candidates share.</li>
 <li><strong>Every identification explained, every protein in 3D</strong>Open any precursor to see why it was accepted: its q-value, PEP, the score families that contributed and how closely the trained networks agreed. Open any protein to see its peptide coverage on a matched AlphaFold or PDB structure, with model confidence and secondary structure.</li>
     </ul>
+  </section>
+
+  <section aria-labelledby="see">
+    <h2 id="see">See every identification</h2>
+    <figure class="shot">
+      <img src="images/identification-ms2.png" width="1534" height="702" loading="lazy" alt="Orion's result browser showing the peptide IVQAEGEAEAAK, charge 2+: the matched b and y fragment ions marked on its sequence, a 3D view of each fragment ion's trace over retention time and m/z, and a panel explaining why the network accepted it (q-value 0.000556).">
+      <figcaption>IVQAEGEAEAAK 2+ in a 250 pg HeLa run (timsTOF diaPASEF, PRIDE PXD056832), as the result browser shows it: the b and y ions found on the sequence, each ion's trace over retention time and m/z in 3D, and why the network accepted it. Orange: b ions; blue: y ions; green: the precursor's MS1 isotopes (M−1 to M+2).</figcaption>
+    </figure>
   </section>
 
   <section aria-labelledby="requirements">
