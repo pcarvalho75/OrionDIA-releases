@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orion alpha 1.0.0.15 — DIA proteomics search engine</title>
-<meta name="description" content="Orion identifies and quantifies peptides and protein groups from DIA mass-spectrometry data. Download Orion alpha 1.0.0.15 for Windows.">
+<title>Orion alpha 1.0.0.16 — DIA proteomics search engine</title>
+<meta name="description" content="Orion identifies and quantifies peptides and protein groups from DIA mass-spectrometry data. Download Orion alpha 1.0.0.16 for Windows.">
 <style>
 :root {
   --space: #000814; --navy: #00163F; --ink: #FFFFFF; --soft: #B1C5DC; --info: #B9DDFF; --cyan: #0AFAFE;
@@ -115,7 +115,21 @@ mark.check { background: none; color: var(--meridian); font: 600 13px/1 var(--bo
 footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 36px; font-size: 14px; color: var(--edge); }
 /* The top: the name and the constellation stand at one height. A unit is a 1292th of the column; the name is 861 units wide. */
 .scene { position: relative; aspect-ratio: 1292 / 497; }
-.scene.unread { visibility: hidden; }
+/* The opening, once at page load: the scene that Orion itself opens with. The script below makes the horizon, the water and the logo's reflection,
+   and takes them away when it is over: the resting page has none of it. If that script cannot run, the finished logo shows by itself. */
+.scene.unread { visibility: hidden; animation: orion-shown 0s 2s forwards; }
+@keyframes orion-shown { to { visibility: visible; } }
+@supports not (aspect-ratio: 1) { @media (min-width: 601px) { .scene { height: 0; padding-bottom: 38.4675%; } } }
+.sea { position: absolute; z-index: -1; height: 0; pointer-events: none; will-change: opacity; }
+.sea > * { position: absolute; }
+.sea .air { left: 0; right: 0; top: calc(-150 * var(--unit)); height: calc(300 * var(--unit)); background:
+  radial-gradient(calc(300 * var(--unit)) calc(60 * var(--unit)) at var(--middle) 50%, rgba(10, 250, 254, .16), rgba(10, 250, 254, .04) 50%, rgba(10, 250, 254, 0)),
+  radial-gradient(calc(520 * var(--unit)) calc(95 * var(--unit)) at var(--middle) 50%, rgba(127, 178, 255, .4), rgba(127, 178, 255, .22) 30%, rgba(127, 178, 255, .07) 65%, rgba(127, 178, 255, 0)),
+  radial-gradient(62% 50% at 50% 50%, rgba(127, 178, 255, .4), rgba(127, 178, 255, .22) 30%, rgba(127, 178, 255, .07) 65%, rgba(127, 178, 255, 0)); }
+.sea .water { left: 0; right: 0; top: 0; height: calc(var(--deep) + 600px); background: linear-gradient(rgba(0, 8, 20, 0), rgba(0, 8, 20, .52) calc(12 * var(--unit)),
+  rgba(0, 8, 20, .66) calc(.12 * var(--deep)), rgba(0, 8, 20, .75) calc(.5 * var(--deep)), rgba(0, 8, 20, .82) var(--deep), rgba(0, 8, 20, 0)); }
+.sea .below { overflow: hidden; height: calc(47 * var(--unit)); opacity: 0; -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, .22) 55%, transparent); mask-image: linear-gradient(#000, rgba(0, 0, 0, .22) 55%, transparent); }
+.sea svg { display: block; width: 100%; height: auto; overflow: visible; transform: scaleY(-1); }
 .wordmark { position: absolute; left: 0; bottom: 2.8169%; width: 66.6409%; margin: 0 0 -.7px; line-height: 0; }
 .wordmark svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 16px rgba(10, 250, 254, .28)); }
 .scene .mark { position: absolute; left: 66.7183%; bottom: -8.6519%; width: 34.2879%; overflow: visible; pointer-events: none; }
@@ -139,24 +153,20 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   /* the names of the institutions open above the middle of the panel, so that they no longer make the page wider than the screen */
   .partners { position: relative; } .partner { position: static; } .partner::before { content: none; }
 }
-/* The i: its peak stands from the first picture; once, at page load, its star lights up when the constellation has found its shape; then only its glow breathes,
-   in time with the same star in the constellation. The motion runs on a registered number: opacity and transform would make the letters soft. */
+/* At rest the stars are alive in light only: the halos and the glow of the i breathe, and by the same clock each star shimmers for a moment, faintly, in its own time.
+   The breath of the i runs on a registered number: opacity and transform would make the letters soft. */
 @property --orion-t { syntax: "<number>"; initial-value: 1; inherits: false; }
-.orion-star { transform-origin: 295.5px 37px; }
+.glint { opacity: 0; animation: glint 4.4s ease-in-out infinite; }
+@keyframes glint { 0%, 34%, 66%, 100% { opacity: 0; } 50% { opacity: .2; } }
 @media (prefers-reduced-motion: no-preference) {
-  .orion-gleam { opacity: var(--orion-t); animation: orion-in .7s 1.85s ease-out backwards; }
-  .orion-star  { transform: scale(var(--orion-t)); animation: orion-in .7s 1.65s cubic-bezier(.3, .55, .25, 1) backwards; }
-  .orion-bloom { opacity: var(--orion-t); animation: orion-in .7s 1.85s ease-out backwards; }
-  .orion-fall  { opacity: var(--orion-t); animation: orion-in .7s 1.85s ease-out backwards; }
   .orion-breath { opacity: var(--orion-t); animation: orion-breathe 4.4s -.79s steps(6) infinite alternate; }
 }
-@keyframes orion-in { from { --orion-t: 0; } }
 @keyframes orion-breathe { 0% { --orion-t: .8; } 25% { --orion-t: .826; } 50% { --orion-t: .9; } 75% { --orion-t: .974; } 100% { --orion-t: 1; } }
 .spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Now and then a shooting star, behind everything. */
 .meteor { position: absolute; left: 0; top: 0; width: 170px; height: 2px; border-radius: 2px; opacity: 0;
   background: linear-gradient(90deg, rgba(185, 221, 255, 0), rgba(185, 221, 255, .55) 70%, #FFFFFF); filter: drop-shadow(0 0 5px rgba(185, 221, 255, .8)); }
-@media (prefers-reduced-motion: reduce) { .stars, .stars::after, .halo, .node, .partners { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .stars, .stars::after, .halo, .glint, .node, .partners { animation: none !important; } }
 @media (min-width: 761px) { .hero .download { white-space: nowrap; padding-inline: 26px; } }
 </style>
 </head>
@@ -166,63 +176,122 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   <header class="hero">
     <div class="scene">
       <script>document.currentScript.parentNode.classList.add('unread'); // not shown half read: the opening below takes this away at once</script>
-      <h1 class="wordmark"><span class="spoken">Orion alpha</span><svg viewBox="0 0 861 180" fill="none" aria-hidden="true"><defs><linearGradient id="orion-body" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="70"><stop offset="0" stop-color="#1FC8FF"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><linearGradient id="orion-tip" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="84"><stop offset="0" stop-color="#86FFE6"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><linearGradient id="orion-glow" gradientUnits="userSpaceOnUse" x1="285.5" y1="0" x2="305.5" y2="0"><stop offset="0" stop-color="#E4FFFF" stop-opacity="0"/><stop offset="0.3" stop-color="#E4FFFF" stop-opacity="0.062"/><stop offset="0.5" stop-color="#E4FFFF" stop-opacity="0.22"/><stop offset="0.7" stop-color="#E4FFFF" stop-opacity="0.062"/><stop offset="1" stop-color="#E4FFFF" stop-opacity="0"/></linearGradient><linearGradient id="orion-heart" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="175"><stop offset="0" stop-color="#fff"/><stop offset="0.14" stop-color="#fff"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="orion-halo" gradientUnits="userSpaceOnUse" cx="295.5" cy="37" r="66"><stop offset="0" stop-color="#9CFDFF" stop-opacity="0.46"/><stop offset="0.12" stop-color="#7CFCFF" stop-opacity="0.32"/><stop offset="0.28" stop-color="#50FBFE" stop-opacity="0.185"/><stop offset="0.48" stop-color="#2EFAFE" stop-opacity="0.08"/><stop offset="0.72" stop-color="#0AFAFE" stop-opacity="0.024"/><stop offset="1" stop-color="#0AFAFE" stop-opacity="0"/></radialGradient><radialGradient id="orion-fall" gradientUnits="userSpaceOnUse" cx="295.5" cy="59" r="88" gradientTransform="matrix(1 0 0 1.25 0 -14.75)"><stop offset="0" stop-color="#0AFAFE" stop-opacity=".104"/><stop offset="0.38" stop-color="#22F0FF" stop-opacity=".075"/><stop offset="0.7" stop-color="#58DCFF" stop-opacity=".027"/><stop offset="1" stop-color="#8FD0FF" stop-opacity="0"/></radialGradient></defs><g stroke="#F2F8FF" stroke-width="23"><circle cx="87" cy="94.500" r="74.500"/><path d="M211 180V60M211 122C211 90 230 71.500 262 71.500"/><circle cx="394" cy="118.500" r="50.500"/><path d="M491 180V60M491 122C491 90 510 71.500 535 71.500C562 71.500 581 90 581 122V180"/></g><g class="orion-fall" stroke="url(#orion-fall)" stroke-width="23"><path d="M211 180V60M211 122C211 90 230 71.500 262 71.500"/><circle cx="394" cy="118.500" r="50.500"/></g><g class="orion-bloom"><circle class="orion-breath" cx="295.5" cy="37" r="66" fill="url(#orion-halo)"/></g><path class="orion-peak" d="M295.5 39C296.55 49.85 297.55 60.1 298.51 70C299.29 78 299.95 86 300.65 94C301.58 104.67 302.4 115.33 303.33 126C303.97 134.67 304.63 143.33 305.79 152C306.3 156 306.92 160 307.83 164C308.32 166.17 308.91 168.33 309.67 170.5C311.77 176.39 315.26 180 320.58 180v0.7H270.42v-0.7C275.74 180 279.23 176.39 281.33 170.5C282.09 168.33 282.68 166.17 283.17 164C284.08 160 284.7 156 285.21 152C286.37 143.33 287.03 134.67 287.67 126C288.6 115.33 289.42 104.67 290.35 94C291.05 86 291.71 78 292.49 70C293.45 60.1 294.45 49.85 295.5 39Z" fill="url(#orion-body)"/><path class="orion-star" d="M295.5 -5Q297.64 16.06 300.6 30.1Q312.16 33.55 329.5 37Q312.16 40.45 300.6 43.9C299.22 52.51 297.5 59.56 298.51 70C298.9 74 299.25 78 299.6 82L295.5 96L291.4 82C291.75 78 292.1 74 292.49 70C293.5 59.56 291.78 52.51 290.4 43.9Q278.84 40.45 261.5 37Q278.84 33.55 290.4 30.1Q293.36 16.06 295.5 -5Z" fill="url(#orion-tip)"/><path class="orion-gleam" d="M295.5 -5Q297.64 16.06 300.6 30.1Q312.16 33.55 329.5 37Q312.16 40.45 300.6 43.9C299.22 52.51 297.5 59.56 298.51 70C299.29 78 299.95 86 300.65 94C301.58 104.67 302.4 115.33 303.33 126C303.97 134.67 304.63 143.33 305.79 152C306.3 156 306.92 160 307.83 164C308.32 166.17 308.91 168.33 309.67 170.5C311.77 176.39 315.26 180 320.58 180H270.42C275.74 180 279.23 176.39 281.33 170.5C282.09 168.33 282.68 166.17 283.17 164C284.08 160 284.7 156 285.21 152C286.37 143.33 287.03 134.67 287.67 126C288.6 115.33 289.42 104.67 290.35 94C291.05 86 291.71 78 292.49 70C293.5 59.56 291.78 52.51 290.4 43.9Q278.84 40.45 261.5 37Q278.84 33.55 290.4 30.1Q293.36 16.06 295.5 -5Z" fill="url(#orion-glow)"/><path class="orion-star" d="M295.5 11.5Q296.49 24.94 297.85 33.9Q305.31 35.45 316.5 37Q305.31 38.55 297.85 40.1C296.44 57.64 296.13 99.1 295.5 175C294.87 99.1 294.56 57.64 293.15 40.1Q285.69 38.55 274.5 37Q285.69 35.45 293.15 33.9Q294.51 24.94 295.5 11.5Z" fill="url(#orion-heart)"/><g stroke="#0AFAFE" stroke-width="6" transform="translate(-85 -71) scale(1)"><circle cx="730" cy="156" r="21.500"/><path d="M751.500 131V180M769 106V180M787 131V204"/><circle cx="808.500" cy="156" r="21.500"/><path d="M847 106V180M847 154C847 141 855 134.500 865 134.500S882 141 882 154V180"/><circle cx="921" cy="156" r="21.500"/><path d="M942.500 131V180"/></g></svg></h1>
-      <svg class="mark" viewBox="-36 -45 443 600" role="img" aria-label="The Orion logo: the constellation Orion"><defs><linearGradient id="MiddlePeak" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="300"><stop offset="0" stop-color="#1FC8FF"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><radialGradient id="HaloRigel"><stop offset="0" stop-color="#3FA2FF" stop-opacity="0.416"/><stop offset="0.4" stop-color="#2D98FF" stop-opacity="0.110"/><stop offset="1" stop-color="#1C8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBellatrix"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloMintaka"><stop offset="0" stop-color="#8CC6FF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#79B4FF" stop-opacity="0.094"/><stop offset="1" stop-color="#66A2FF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnilam"><stop offset="0" stop-color="#86FFE6" stop-opacity="0.416"/><stop offset="0.4" stop-color="#74E2EA" stop-opacity="0.118"/><stop offset="1" stop-color="#62C7EF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnitak"><stop offset="0" stop-color="#B4ABFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#999EFF" stop-opacity="0.094"/><stop offset="1" stop-color="#8091FF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloSaiph"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBetelgeuse"><stop offset="0" stop-color="#FFC17D" stop-opacity="0.565"/><stop offset="0.4" stop-color="#FFA15A" stop-opacity="0.157"/><stop offset="1" stop-color="#FF8138" stop-opacity="0.000"/></radialGradient></defs><g><path class="limbs" d="M 58,56 L 128,289 211,271 292,248 376,83 M 128,289 L 49,482 M 292,248 L 363,445" fill="none" stroke="#FFD49A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 115,500 L 128,289 140,500 Z M 279,500 L 292,248 305,500 Z" fill="#E6F1FF"/><path d="M 199,500 L 211,271 224,500 Z" fill="url(#MiddlePeak)"/><path d="M 128,289 L 211,271 292,248" fill="none" stroke="#FFD49A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 128,289 L 211,271 292,248" fill="none" stroke="#F0FCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M 24,501 H 391" fill="none" stroke="#D9F6FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 24,510 H 391" fill="none" stroke="#0AFAFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle class="halo rigel" style="animation-duration:4.1s;animation-delay:-2.21s" cx="363" cy="445" r="84" fill="url(#HaloRigel)"/><circle class="halo bellatrix" style="animation-duration:4.7s;animation-delay:-3.34s" cx="376" cy="83" r="76" fill="url(#HaloBellatrix)"/><circle class="halo" style="animation-duration:3.6s;animation-delay:-1.04s" cx="292" cy="248" r="66" fill="url(#HaloMintaka)"/><circle class="halo" style="animation-duration:4.4s;animation-delay:-0.79s" cx="211" cy="271" r="80" fill="url(#HaloAlnilam)"/><circle class="halo" style="animation-duration:3.9s;animation-delay:-3.35s" cx="128" cy="289" r="66" fill="url(#HaloAlnitak)"/><circle class="halo saiph" style="animation-duration:5.0s;animation-delay:-1.85s" cx="49" cy="482" r="74" fill="url(#HaloSaiph)"/><circle class="halo betelgeuse" style="animation-duration:5.3s;animation-delay:-0.00s" cx="58" cy="56" r="90" fill="url(#HaloBetelgeuse)"/></g><g><path class="betelgeuse" d="M 58,15 L 62,49 91,56 62,62 58,96 53,63 25,56 53,50 Z" fill="#FFAC59"/><path class="betelgeuse" d="M 58,30 L 60,52 78,56 60,59 58,83 55,59 37,56 55,53 Z" fill="#FFFFFF"/><path class="bellatrix" d="M 376,48 L 380,76 407,83 380,89 376,119 371,90 344,83 371,77 Z" fill="#B9DDFF"/><path d="M 128,252 L 132,282 160,289 132,296 128,325 123,296 95,289 123,283 Z" fill="#B4ABFF"/><path d="M 292,211 L 297,241 325,248 297,254 292,286 287,255 259,248 287,242 Z" fill="#8CC6FF"/><path class="saiph" d="M 49,450 L 53,476 78,482 53,488 49,517 44,489 19,482 44,477 Z" fill="#B9DDFF"/><path class="rigel" d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#B9DDFF"/><path class="bellatrix" d="M 376,62 L 378,80 394,83 378,86 376,104 373,86 356,83 373,80 Z" fill="#FFFFFF"/><path d="M 128,267 L 130,286 147,289 130,292 128,311 125,292 107,289 125,286 Z" fill="#FFFFFF"/><path d="M 292,226 L 295,245 312,248 295,251 292,270 289,251 271,248 289,245 Z" fill="#FFFFFF"/><path class="saiph" d="M 49,462 L 51,479 67,482 51,485 49,503 46,485 30,482 46,479 Z" fill="#FFFFFF"/><path class="rigel" d="M 363,422 L 366,442 384,445 366,448 363,469 360,448 341,445 360,442 Z" fill="#FFFFFF"/><path class="rigel" d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#1C8FFF"/><path class="rigel" d="M 363,423 L 366,442 384,445 366,448 363,468 360,448 342,445 360,442 Z" fill="#FFFFFF"/><path d="M 211,226 L 216,263 246,271 216,278 211,318 205,279 175,271 205,264 Z" fill="#86FFE6"/><path d="M 211,246 L 213,268 232,271 213,274 211,298 208,274 189,271 208,268 Z" fill="#FFFFFF"/></g></svg>
+      <h1 class="wordmark"><span class="spoken">Orion alpha</span><svg viewBox="0 0 861 180" fill="none" aria-hidden="true"><defs><clipPath id="orion-dry"><path d="M-400-400H1300V180.6H-400Z"/></clipPath><linearGradient id="orion-body" gradientUnits="userSpaceOnUse" x1="0" y1="180" x2="0" y2="70"><stop offset="0" stop-color="#1FC8FF"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><linearGradient id="orion-tip" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="84"><stop offset="0" stop-color="#86FFE6"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><linearGradient id="orion-glow" gradientUnits="userSpaceOnUse" x1="285.5" y1="0" x2="305.5" y2="0"><stop offset="0" stop-color="#E4FFFF" stop-opacity="0"/><stop offset="0.3" stop-color="#E4FFFF" stop-opacity="0.062"/><stop offset="0.5" stop-color="#E4FFFF" stop-opacity="0.22"/><stop offset="0.7" stop-color="#E4FFFF" stop-opacity="0.062"/><stop offset="1" stop-color="#E4FFFF" stop-opacity="0"/></linearGradient><linearGradient id="orion-heart" gradientUnits="userSpaceOnUse" x1="0" y1="37" x2="0" y2="175"><stop offset="0" stop-color="#fff"/><stop offset="0.14" stop-color="#fff"/><stop offset="0.25" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.6" stop-color="#fff" stop-opacity="0.42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="orion-halo" gradientUnits="userSpaceOnUse" cx="295.5" cy="37" r="66"><stop offset="0" stop-color="#9CFDFF" stop-opacity="0.46"/><stop offset="0.12" stop-color="#7CFCFF" stop-opacity="0.32"/><stop offset="0.28" stop-color="#50FBFE" stop-opacity="0.185"/><stop offset="0.48" stop-color="#2EFAFE" stop-opacity="0.08"/><stop offset="0.72" stop-color="#0AFAFE" stop-opacity="0.024"/><stop offset="1" stop-color="#0AFAFE" stop-opacity="0"/></radialGradient><radialGradient id="orion-fall" gradientUnits="userSpaceOnUse" cx="295.5" cy="59" r="88" gradientTransform="matrix(1 0 0 1.25 0 -14.75)"><stop offset="0" stop-color="#0AFAFE" stop-opacity=".104"/><stop offset="0.38" stop-color="#22F0FF" stop-opacity=".075"/><stop offset="0.7" stop-color="#58DCFF" stop-opacity=".027"/><stop offset="1" stop-color="#8FD0FF" stop-opacity="0"/></radialGradient></defs><g class="letters" stroke="#F2F8FF" stroke-width="23"><circle cx="87" cy="94.500" r="74.500"/><path d="M211 180V60M211 122C211 90 230 71.500 262 71.500"/><circle cx="394" cy="118.500" r="50.500"/><path d="M491 180V60M491 122C491 90 510 71.500 535 71.500C562 71.500 581 90 581 122V180"/></g><g class="orion-fall" stroke="url(#orion-fall)" stroke-width="23"><path d="M211 180V60M211 122C211 90 230 71.500 262 71.500"/><circle cx="394" cy="118.500" r="50.500"/></g><g class="orion-bloom"><circle class="orion-breath" cx="295.5" cy="37" r="66" fill="url(#orion-halo)"/></g><path class="orion-peak" d="M295.5 39C296.55 49.85 297.55 60.1 298.51 70C299.29 78 299.95 86 300.65 94C301.58 104.67 302.4 115.33 303.33 126C303.97 134.67 304.63 143.33 305.79 152C306.3 156 306.92 160 307.83 164C308.32 166.17 308.91 168.33 309.67 170.5C311.77 176.39 315.26 180 320.58 180v0.7H270.42v-0.7C275.74 180 279.23 176.39 281.33 170.5C282.09 168.33 282.68 166.17 283.17 164C284.08 160 284.7 156 285.21 152C286.37 143.33 287.03 134.67 287.67 126C288.6 115.33 289.42 104.67 290.35 94C291.05 86 291.71 78 292.49 70C293.45 60.1 294.45 49.85 295.5 39Z" fill="url(#orion-body)"/><path class="orion-star" d="M295.5 -5Q297.64 16.06 300.6 30.1Q312.16 33.55 329.5 37Q312.16 40.45 300.6 43.9C299.22 52.51 297.5 59.56 298.51 70C298.9 74 299.25 78 299.6 82L295.5 96L291.4 82C291.75 78 292.1 74 292.49 70C293.5 59.56 291.78 52.51 290.4 43.9Q278.84 40.45 261.5 37Q278.84 33.55 290.4 30.1Q293.36 16.06 295.5 -5Z" fill="url(#orion-tip)"/><path class="orion-gleam" d="M295.5 -5Q297.64 16.06 300.6 30.1Q312.16 33.55 329.5 37Q312.16 40.45 300.6 43.9C299.22 52.51 297.5 59.56 298.51 70C299.29 78 299.95 86 300.65 94C301.58 104.67 302.4 115.33 303.33 126C303.97 134.67 304.63 143.33 305.79 152C306.3 156 306.92 160 307.83 164C308.32 166.17 308.91 168.33 309.67 170.5C311.77 176.39 315.26 180 320.58 180H270.42C275.74 180 279.23 176.39 281.33 170.5C282.09 168.33 282.68 166.17 283.17 164C284.08 160 284.7 156 285.21 152C286.37 143.33 287.03 134.67 287.67 126C288.6 115.33 289.42 104.67 290.35 94C291.05 86 291.71 78 292.49 70C293.5 59.56 291.78 52.51 290.4 43.9Q278.84 40.45 261.5 37Q278.84 33.55 290.4 30.1Q293.36 16.06 295.5 -5Z" fill="url(#orion-glow)"/><path class="orion-heart" d="M295.5 11.5Q296.49 24.94 297.85 33.9Q305.31 35.45 316.5 37Q305.31 38.55 297.85 40.1C296.44 57.64 296.13 99.1 295.5 175C294.87 99.1 294.56 57.64 293.15 40.1Q285.69 38.55 274.5 37Q285.69 35.45 293.15 33.9Q294.51 24.94 295.5 11.5Z" fill="url(#orion-heart)"/><g class="orion-glint" fill="#fff"><g class="glint" style="animation-duration:4.4s;animation-delay:-2.77s"><path d="M295.5 -5Q297.64 16.06 300.6 30.1Q312.16 33.55 329.5 37Q312.16 40.45 300.6 43.9C299.22 52.51 297.5 59.56 298.51 70C298.9 74 299.25 78 299.6 82L295.5 96L291.4 82C291.75 78 292.1 74 292.49 70C293.5 59.56 291.78 52.51 290.4 43.9Q278.84 40.45 261.5 37Q278.84 33.55 290.4 30.1Q293.36 16.06 295.5 -5Z"/><circle cx="295.5" cy="37" r="40" fill="url(#Glint)"/></g></g><g class="orion-alpha" stroke="#0AFAFE" stroke-width="6" transform="translate(-85 -71) scale(1)"><circle cx="730" cy="156" r="21.500"/><path d="M751.500 131V180M769 106V180M787 131V204"/><circle cx="808.500" cy="156" r="21.500"/><path d="M847 106V180M847 154C847 141 855 134.500 865 134.500S882 141 882 154V180"/><circle cx="921" cy="156" r="21.500"/><path d="M942.500 131V180"/></g></svg></h1>
+      <svg class="mark" viewBox="-36 -45 443 600" role="img" aria-label="The Orion logo: the constellation Orion"><defs><linearGradient id="MiddlePeak" gradientUnits="userSpaceOnUse" x1="0" y1="500" x2="0" y2="300"><stop offset="0" stop-color="#1FC8FF"/><stop offset="1" stop-color="#86FFE6"/></linearGradient><radialGradient id="Glint"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".35" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="HaloRigel"><stop offset="0" stop-color="#3FA2FF" stop-opacity="0.416"/><stop offset="0.4" stop-color="#2D98FF" stop-opacity="0.110"/><stop offset="1" stop-color="#1C8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBellatrix"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloMintaka"><stop offset="0" stop-color="#8CC6FF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#79B4FF" stop-opacity="0.094"/><stop offset="1" stop-color="#66A2FF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnilam"><stop offset="0" stop-color="#86FFE6" stop-opacity="0.416"/><stop offset="0.4" stop-color="#74E2EA" stop-opacity="0.118"/><stop offset="1" stop-color="#62C7EF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloAlnitak"><stop offset="0" stop-color="#B4ABFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#999EFF" stop-opacity="0.094"/><stop offset="1" stop-color="#8091FF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloSaiph"><stop offset="0" stop-color="#B9DDFF" stop-opacity="0.376"/><stop offset="0.4" stop-color="#82B6FF" stop-opacity="0.094"/><stop offset="1" stop-color="#4B8FFF" stop-opacity="0.000"/></radialGradient><radialGradient id="HaloBetelgeuse"><stop offset="0" stop-color="#FFC17D" stop-opacity="0.565"/><stop offset="0.4" stop-color="#FFA15A" stop-opacity="0.157"/><stop offset="1" stop-color="#FF8138" stop-opacity="0.000"/></radialGradient></defs><g><path class="limbs" d="M 58,56 L 128,289 211,271 292,248 376,83 M 128,289 L 49,482 M 292,248 L 363,445" fill="none" stroke="#FFD49A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path class="peak" d="M 115,500 L 128,289 140,500 Z" fill="#E6F1FF"/><path class="peak" d="M 199,500 L 211,271 224,500 Z" fill="url(#MiddlePeak)"/><path class="peak" d="M 279,500 L 292,248 305,500 Z" fill="#E6F1FF"/><path class="belt" d="M 128,289 L 211,271 292,248" fill="none" stroke="#FFD49A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="belt" d="M 128,289 L 211,271 292,248" fill="none" stroke="#F0FCFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path class="base" d="M 24,501 H 391" fill="none" stroke="#D9F6FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="base" d="M 24,510 H 391" fill="none" stroke="#0AFAFE" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g><circle class="halo rigel" style="animation-duration:4.1s;animation-delay:-2.21s" cx="363" cy="445" r="84" fill="url(#HaloRigel)"/><circle class="halo bellatrix" style="animation-duration:4.7s;animation-delay:-3.34s" cx="376" cy="83" r="76" fill="url(#HaloBellatrix)"/><circle class="halo mintaka" style="animation-duration:3.6s;animation-delay:-1.04s" cx="292" cy="248" r="66" fill="url(#HaloMintaka)"/><circle class="halo alnilam" style="animation-duration:4.4s;animation-delay:-0.79s" cx="211" cy="271" r="80" fill="url(#HaloAlnilam)"/><circle class="halo alnitak" style="animation-duration:3.9s;animation-delay:-3.35s" cx="128" cy="289" r="66" fill="url(#HaloAlnitak)"/><circle class="halo saiph" style="animation-duration:5.0s;animation-delay:-1.85s" cx="49" cy="482" r="74" fill="url(#HaloSaiph)"/><circle class="halo betelgeuse" style="animation-duration:5.3s;animation-delay:-0.00s" cx="58" cy="56" r="90" fill="url(#HaloBetelgeuse)"/></g><g><path class="betelgeuse" d="M 58,15 L 62,49 91,56 62,62 58,96 53,63 25,56 53,50 Z" fill="#FFAC59"/><path class="betelgeuse" d="M 58,30 L 60,52 78,56 60,59 58,83 55,59 37,56 55,53 Z" fill="#FFFFFF"/><path class="bellatrix" d="M 376,48 L 380,76 407,83 380,89 376,119 371,90 344,83 371,77 Z" fill="#B9DDFF"/><path class="alnitak" d="M 128,252 L 132,282 160,289 132,296 128,325 123,296 95,289 123,283 Z" fill="#B4ABFF"/><path class="mintaka" d="M 292,211 L 297,241 325,248 297,254 292,286 287,255 259,248 287,242 Z" fill="#8CC6FF"/><path class="saiph" d="M 49,450 L 53,476 78,482 53,488 49,517 44,489 19,482 44,477 Z" fill="#B9DDFF"/><path class="rigel" d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#B9DDFF"/><path class="bellatrix" d="M 376,62 L 378,80 394,83 378,86 376,104 373,86 356,83 373,80 Z" fill="#FFFFFF"/><path class="alnitak" d="M 128,267 L 130,286 147,289 130,292 128,311 125,292 107,289 125,286 Z" fill="#FFFFFF"/><path class="mintaka" d="M 292,226 L 295,245 312,248 295,251 292,270 289,251 271,248 289,245 Z" fill="#FFFFFF"/><path class="saiph" d="M 49,462 L 51,479 67,482 51,485 49,503 46,485 30,482 46,479 Z" fill="#FFFFFF"/><path class="rigel" d="M 363,422 L 366,442 384,445 366,448 363,469 360,448 341,445 360,442 Z" fill="#FFFFFF"/><path class="rigel" d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z" fill="#1C8FFF"/><path class="rigel" d="M 363,423 L 366,442 384,445 366,448 363,468 360,448 342,445 360,442 Z" fill="#FFFFFF"/><path class="alnilam" d="M 211,226 L 216,263 246,271 216,278 211,318 205,279 175,271 205,264 Z" fill="#86FFE6"/><path class="alnilam" d="M 211,246 L 213,268 232,271 213,274 211,298 208,274 189,271 208,268 Z" fill="#FFFFFF"/></g><g fill="#fff"><g class="betelgeuse glint" style="animation-duration:5.3s;animation-delay:-0.00s"><path d="M 58,15 L 62,49 91,56 62,62 58,96 53,63 25,56 53,50 Z"/><circle cx="58" cy="56" r="40" fill="url(#Glint)"/></g><g class="bellatrix glint" style="animation-duration:4.7s;animation-delay:-3.34s"><path d="M 376,48 L 380,76 407,83 380,89 376,119 371,90 344,83 371,77 Z"/><circle cx="376" cy="83" r="40" fill="url(#Glint)"/></g><g class="alnitak glint" style="animation-duration:3.9s;animation-delay:-3.35s"><path d="M 128,252 L 132,282 160,289 132,296 128,325 123,296 95,289 123,283 Z"/><circle cx="128" cy="289" r="40" fill="url(#Glint)"/></g><g class="mintaka glint" style="animation-duration:3.6s;animation-delay:-1.04s"><path d="M 292,211 L 297,241 325,248 297,254 292,286 287,255 259,248 287,242 Z"/><circle cx="292" cy="248" r="40" fill="url(#Glint)"/></g><g class="saiph glint" style="animation-duration:5.0s;animation-delay:-1.85s"><path d="M 49,450 L 53,476 78,482 53,488 49,517 44,489 19,482 44,477 Z"/><circle cx="49" cy="482" r="40" fill="url(#Glint)"/></g><g class="rigel glint" style="animation-duration:4.1s;animation-delay:-2.21s"><path d="M 363,405 L 368,438 399,445 368,451 363,487 357,452 327,445 357,439 Z"/><circle cx="363" cy="445" r="40" fill="url(#Glint)"/></g><g class="alnilam glint" style="animation-duration:4.4s;animation-delay:-0.79s"><path d="M 211,226 L 216,263 246,271 216,278 211,318 205,279 175,271 205,264 Z"/><circle cx="211" cy="271" r="40" fill="url(#Glint)"/></g></g></svg>
     </div>
     <script>
-// The opening of the logo, once per page load: the stars are first seen from another place in space, about 33 light years away,
-// and glide together into Orion as it is seen from Earth; then the star of the i lights up. Afterwards the drawing is untouched.
-// The belt is so far away that it stands still.
+// The opening, once per page load: the scene that Orion itself opens with. The seven stars come out at their own places, one after another, as at dusk; the three
+// peaks grow up to the belt; the name stands up from behind the horizon; its star and the middle star of the belt light up together, because they are the same
+// star. Then the water goes, and the page is exactly as it is written above. No star ever changes its place.
 (() => {
-  document.querySelector('.scene').classList.remove('unread');
-  const mark = document.querySelector('.mark'), limbs = mark.querySelector('.limbs'), drawn = limbs.getAttribute('d');
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // light years to the right, down and away from the visitor
-  const far = { betelgeuse: [-54.87, -71.65, 540.52], bellatrix: [24.6, -28.79, 249.14], saiph: [-68.33, 86.52, 637.54], rigel: [77.35, 96.02, 854.15] };
-  const middle = [-6.47, 3.55, 1251.98], start = innerWidth > 600 ? [-24, 23] : [-16, 14], glide = 2.2, pace = 2.6;
-  // where a star appears to a visitor who has moved sideways and still looks at the middle star of the belt
-  const seen = ([a, b, c], right, down) => {
-    const turn = Math.asin(right / 1252), tilt = -Math.asin(down / 1252), x = a - middle[0], y = b - middle[1], z = c - middle[2],
-      x1 = Math.cos(turn) * x + Math.sin(turn) * z, z1 = Math.cos(turn) * z - Math.sin(turn) * x,
-      y2 = Math.cos(tilt) * y - Math.sin(tilt) * z1, z2 = Math.sin(tilt) * y + Math.cos(tilt) * z1 + middle[2];
-    return [1587.9 * (x1 + middle[0]) / z2, 1587.9 * (y2 + middle[1]) / z2];
+  const scene = document.querySelector('.scene'), html = document.documentElement;
+  scene.classList.remove('unread');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches) return;
+  const mark = scene.querySelector('.mark'), word = scene.querySelector('.wordmark svg'), all = (from, what) => Array.from(from.querySelectorAll(what));
+  // whatever the scene sets on the page's own drawing is written down here first, so that it can be given back
+  const before = new Map(), set = (part, name, value) => {
+    let own = before.get(part); if (!own) before.set(part, own = {});
+    if (!(name in own)) own[name] = part.getAttribute(name);
+    if (part.getAttribute(name) !== value) part.setAttribute(name, value);
   };
-  const stars = Object.entries(far).map(([name, at]) => ({ at, home: seen(at, 0, 0), parts: mark.querySelectorAll('.' + name) }));
-  // in a narrow window the visitor starts less far to the side, so that the white star is whole on the page from the first picture
-  const box = mark.getBoundingClientRect(), unit = box.width / 443, room = (document.documentElement.clientWidth - 14 - box.left) / unit - 446;
-  while (start[0] < 0 && seen(far.bellatrix, ...start)[0] - stars[1].home[0] > room) start[0] += .25;
-  const draw = away => {
-    const [b, l, s, r] = stars.map(star => {
-      const [x, y] = seen(star.at, start[0] * away, start[1] * away), dx = x - star.home[0], dy = y - star.home[1];
-      star.parts.forEach(part => part.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`));
-      return [dx, dy];
-    });
-    const p = (x, y, [dx, dy]) => `${(x + dx).toFixed(2)},${(y + dy).toFixed(2)}`;
-    limbs.setAttribute('d', `M ${p(58, 56, b)} L 128,289 211,271 292,248 ${p(376, 83, l)} M 128,289 L ${p(49, 482, s)} M 292,248 L ${p(363, 445, r)}`);
-    limbs.style.opacity = 1 - .45 * Math.min(1, away * 1.4);
-  };
-  const rest = () => { stars.forEach(star => star.parts.forEach(part => part.removeAttribute('transform'))); limbs.setAttribute('d', drawn); limbs.removeAttribute('style'); };
-  // one clock for the stars and the i, and it is not the clock on the wall: it starts when the first shape has been seen for a moment and the pictures come
-  // evenly, at the latest after a second and a half, and one picture never moves it by more than a twentieth of a second. A slow start is waited for, not skipped.
-  const name = (document.querySelector('.wordmark').getAnimations?.({ subtree: true }) || []).filter(a => a.animationName === 'orion-in');
-  const spring = t => (1 + pace * t) * Math.exp(-pace * t), tail = spring(glide), end = Math.max(glide, ...name.map(a => a.effect.getComputedTiming().endTime / 1000));
-  name.forEach(a => a.pause()); draw(1);
-  let first, last, even = 0, t = 0, gliding = true;
-  requestAnimationFrame(function frame(now) {
-    const step = (now - (last ?? now)) / 1000, waited = now - (first ??= now); last = now;
-    if (t || waited > 1500 || even > 3 && waited > 700) t += Math.min(step, .05); else even = step > 0 && step < .04 ? even + 1 : 0;
-    if (gliding && t > 0) (gliding = t < glide) ? draw(spring(t) - tail * (t / glide) ** 3) : rest();
-    if (t >= end) return name.forEach(a => a.finish());
-    if (t) name.forEach(a => a.currentTime = t * 1000);
-    requestAnimationFrame(frame);
+  // when each star comes out: seconds from nothing to its full light
+  const dusk = { rigel: [.1, .5], betelgeuse: [.22, .62], bellatrix: [.36, .76], alnilam: [.5, .9], alnitak: [.58, .98], mintaka: [.66, 1.06], saiph: [.8, 1.2] }, ebb = [3, 4.6];
+  const stars = Object.keys(dusk).map(name => {
+    const halo = mark.querySelector('.halo.' + name);
+    return { name, halo, x: +halo.getAttribute('cx'), y: +halo.getAttribute('cy'), shapes: all(mark, 'path.' + name), glint: mark.querySelector('.glint.' + name) };
   });
+  const lines = all(mark, '.limbs, .belt'), peaks = all(mark, '.peak'), base = all(mark, '.base');
+  const group = word.querySelector('.letters'), letters = all(group, '*'), at = name => word.querySelector('.orion-' + name);
+  // the horizon with the light of the air over it, the water, and the finished logo upside down in it
+  const sea = document.createElement('div'), below = (drawing, idle) => {
+    const box = document.createElement('div'), copy = drawing.cloneNode(true);
+    all(copy, idle).forEach(part => part.remove());
+    ['class', 'role', 'aria-label'].forEach(name => copy.removeAttribute(name));
+    box.className = 'below'; box.appendChild(copy); return box;
+  };
+  sea.className = 'sea'; sea.setAttribute('aria-hidden', 'true'); sea.innerHTML = '<div class="air"></div><div class="water"></div>';
+  const wordBelow = below(word, 'defs, .orion-fall, .orion-bloom, .glint'), markBelow = below(mark, 'defs, .halo, .glint');
+  // the horizon lies at the foot of the three peaks; everything is measured in units of the drawing
+  let wide, high;
+  const fit = () => {
+    wide = html.clientWidth;
+    const room = scene.getBoundingClientRect(), m = mark.getBoundingClientRect(), w = word.getBoundingClientRect(), unit = m.width / 443, horizon = m.top + 543 * unit;
+    const place = (part, x, y, width) => { part.style.left = x + 'px'; part.style.top = y + 'px'; part.style.width = width + 'px'; };
+    place(sea, -room.left, horizon - room.top, wide); place(wordBelow, w.left, 0, w.width); place(markBelow, m.left, 10 * unit, m.width);
+    markBelow.firstChild.style.marginTop = -57 * unit + 'px';
+    // on a phone the name stands above the constellation and not on the water: it comes up as light instead of from behind the horizon
+    high = w.bottom < m.top + m.height / 2; wordBelow.style.display = high ? 'none' : '';
+    set(group, 'clip-path', high ? 'none' : 'url(#orion-dry)');
+    sea.style.setProperty('--unit', unit + 'px'); sea.style.setProperty('--middle', m.left + 247 * unit + 'px');
+    sea.style.setProperty('--deep', Math.max(300, innerHeight - horizon - pageYOffset) + 'px');
+  };
+  const show = t => {
+    const share = (a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), ease = x => x * x * (3 - 2 * x), out = x => 1 - Math.pow(1 - x, 3), n = x => x.toFixed(3);
+    const grown = (part, foot, k) => set(part, 'transform', `translate(0 ${foot}) scale(1 ${n(k)}) translate(0 ${-foot})`);
+    const sized = (part, x, y, k) => set(part, 'transform', `translate(${x} ${y}) scale(${n(k)}) translate(${-x} ${-y})`);
+    const beat = 1 + .35 * Math.sin(Math.PI * share(2.05, 2.6));
+    // a bright point first, that opens into the star; its glow rises with it, swells a little and settles
+    stars.forEach(star => {
+      const come = share(...dusk[star.name]), light = ease(come), point = ease(Math.min(1, 2 * come)), swell = 1 + .25 * Math.sin(Math.PI * come);
+      set(star.halo, 'fill-opacity', n(light)); sized(star.halo, star.x, star.y, star.name === 'alnilam' ? swell * beat : swell); set(star.glint, 'fill-opacity', n(light));
+      star.shapes.forEach(part => { set(part, 'fill-opacity', n(point)); sized(part, star.x, star.y, .15 + .85 * light); });
+    });
+    lines.forEach(part => set(part, 'opacity', n(ease(share(1.2, 1.8)))));
+    const line = out(share(.2, 1.15)), glow = n(ease(share(2, 2.5))), light = n(ease(share(1.8, 2.2)));
+    base.forEach(part => { set(part, 'transform', `translate(207 0) scale(${n(line)} 1) translate(-207 0)`); set(part, 'opacity', n(Math.min(1, line * 3))); });
+    peaks.forEach((part, i) => grown(part, 500, out(share(1 + .07 * i, 1.6 + .07 * i))));
+    // the letter beside the constellation stands up first
+    letters.forEach((part, i) => {
+      const risen = out(share(1.36 - .07 * i, 1.98 - .07 * i));
+      set(part, 'transform', `translate(0 ${n((high ? 28 : 184) * (1 - risen))})`); set(part, 'opacity', high ? n(risen) : '1');
+    });
+    grown(at('peak'), 180, out(share(1.45, 2.05))); ['star', 'heart'].forEach(name => sized(at(name), 295.5, 37, out(share(1.9, 2.3))));
+    set(at('gleam'), 'opacity', glow); set(at('heart'), 'opacity', light); set(at('fall'), 'opacity', glow); set(at('bloom'), 'opacity', glow); set(at('glint'), 'opacity', glow);
+    sized(at('bloom'), 295.5, 37, beat); set(at('alpha'), 'opacity', n(ease(share(1.6, 2.1))));
+    wordBelow.style.opacity = markBelow.style.opacity = n(.3 * ease(share(1.9, 2.6))); sea.style.opacity = n(1 - ease(share(ebb[0], ebb[1])));
+  };
+  let over = false, first, last, alive = performance.now(), even = 0, late = 0, still = 0, t = 0;
+  const finish = () => {
+    if (over) return; over = true;
+    before.forEach((own, part) => { for (const name in own) own[name] === null ? part.removeAttribute(name) : part.setAttribute(name, own[name]); });
+    sea.remove(); removeEventListener('beforeprint', finish); document.removeEventListener('visibilitychange', back);
+  };
+  const back = () => { last = undefined; alive = performance.now(); };
+  // The clock is not the one on the wall: it starts when the first picture has been seen for a moment and the pictures come evenly, at the latest after a second
+  // and a half, and one picture never moves it by more than a twentieth of a second. A slow start is waited for, not skipped; a computer that stays too slow for
+  // it, or draws nothing at all, gets the finished page. While the page is not looked at, the clock stands.
+  const frame = now => {
+    if (over) return;
+    try {
+      const step = last === undefined ? 0 : (now - last) / 1000; last = now; alive = performance.now();
+      const waited = now - (first === undefined ? first = now : first);
+      if (t || waited > 1500 || even > 3 && waited > 350) { t += Math.min(step, .05); late += Math.max(0, step - .05); } else even = step > 0 && step < .04 ? even + 1 : 0;
+      if (t >= ebb[1] || late > 3 || calm.matches) return finish();
+      if (html.clientWidth !== wide) fit();
+      if (t) show(t);
+      requestAnimationFrame(frame);
+    } catch (error) { finish(); }
+  };
+  const watch = () => {
+    if (over) return;
+    still = !document.hidden && performance.now() - alive > 2000 ? still + 1 : 0;
+    if (still > 1) finish(); else setTimeout(watch, 1000);
+  };
+  try {
+    fit(); show(0);
+    sea.appendChild(wordBelow); sea.appendChild(markBelow); scene.appendChild(sea);
+    addEventListener('beforeprint', finish); document.addEventListener('visibilitychange', back);
+    requestAnimationFrame(frame); setTimeout(watch, 1000);
+  } catch (error) { finish(); }
 })();
     </script>
     <div class="about">
-      <p class="tagline"><b>Orion alpha 1.0.0.15</b> is a DIA proteomics search engine with a desktop program and result browser for Windows. It reads Thermo Orbitrap and Astral RAW files, Bruker timsTOF diaPASEF .d acquisitions and centroided DIA mzML files (for example from Waters Xevo MRT).</p>
+      <p class="tagline"><b>Orion alpha 1.0.0.16</b> is a DIA proteomics search engine with a desktop program and result browser for Windows. It reads Thermo Orbitrap and Astral RAW files, Bruker timsTOF diaPASEF .d acquisitions and centroided DIA mzML files (for example from Waters Xevo MRT).</p>
       <div class="get">
-        <a class="download" href="https://github.com/pcarvalho75/OrionDIA-releases/releases/latest/download/OrionDIA-win-Setup.exe">Download Orion alpha 1.0.0.15<small>Windows x64 installer · 382 MB</small></a>
-        <p class="meta">Version 1.0.0.15 · Windows x64 · SHA-256 <code class="sha">34866300feb10a596839498f75d7f9bf02771977328334365acc27e4e966bb24</code></p>
+        <a class="download" href="https://github.com/pcarvalho75/OrionDIA-releases/releases/latest/download/OrionDIA-win-Setup.exe">Download Orion alpha 1.0.0.16<small>Windows x64 installer · 383 MB</small></a>
+        <p class="meta">Version 1.0.0.16 · Windows x64 · SHA-256 <code class="sha">f49c4b5c2e459d5bb90e6c53b2520010ec5501e3d29d7d3818ee8d475bd24a3c</code></p>
+        <p class="meta">In the middle of a study? Results differ from those of <a href="https://github.com/pcarvalho75/OrionDIA-releases/releases/tag/v1.0.0.15" style="color: inherit">1.0.0.15</a>. Finish the study with the version it began with. <a href="https://github.com/pcarvalho75/OrionDIA-releases/releases/latest" style="color: inherit">Release notes</a></p>
       </div>
     </div>
   </header>
@@ -230,27 +299,35 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   <section aria-labelledby="how">
     <h2 id="how">A search in one picture</h2>
     <ol class="flow">
-<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.57s;animation-delay:-1.13s"></span><span class="number">1</span><h3>Your data</h3><p>Start with your acquisitions (RAW, .d or mzML) and a compatible spectral library, supplied or predicted from a FASTA.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.57s;animation-delay:-1.13s"></span><span class="number">1</span><h3>Your data</h3><p>Start with your acquisitions (RAW, .d or mzML) and a compatible spectral library: supplied, predicted from a FASTA, or tuned to your instrument with an earlier result.</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.94s;animation-delay:-2.26s"></span><span class="number">2</span><h3>Reading</h3><p>Read each acquisition once into a fast spectrum cache.</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.31s;animation-delay:-0.19s"></span><span class="number">3</span><h3>Calibration</h3><p>Calibrate mass and retention time for each run, plus ion mobility on timsTOF.</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.28s;animation-delay:-1.32s"></span><span class="number">4</span><h3>Scoring</h3><p>Score each candidate precursor in its isolation windows.</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.65s;animation-delay:-2.45s"></span><span class="number">5</span><h3>Decision</h3><p>Use learned scores and decoys to control the false discovery rate (FDR).</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.02s;animation-delay:-0.38s"></span><span class="number">6</span><h3>Quantities and protein groups</h3><p>Measure peptide quantities and infer protein groups.</p></li>
 <li class="step"><span class="node" aria-hidden="true" style="animation-duration:4.39s;animation-delay:-1.51s"></span><span class="number">7</span><h3>Across runs (optional)</h3><p>Optionally, Parallax builds a library from first-pass observations and searches each run again, keeping accepted identifications and assessing additions at the same requested FDR.</p></li>
-<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.36s;animation-delay:-2.64s"></span><span class="number">8</span><h3>One result file</h3><p>Open one result file in the browser and inspect matches in the identification viewer.</p></li>
+<li class="step"><span class="node" aria-hidden="true" style="animation-duration:3.36s;animation-delay:-2.64s"></span><span class="number">8</span><h3>One result file</h3><p>Open one result file in the browser, read each protein group’s unique peptides and sequence coverage, and inspect matches in the identification viewer.</p></li>
     </ol>
   </section>
 
   <section aria-labelledby="differs">
     <h2 id="differs">Novelty</h2>
     <ul class="requirements differs">
+<li><strong>Every identification explained, proteins in 3D</strong>Open any precursor to see why it was accepted: its q-value, PEP, the score families that contributed and how closely the trained networks agreed. Open any protein to see its peptide coverage, also on an AlphaFold or PDB structure where one matches its sequence, with model confidence and secondary structure.</li>
 <li><strong>Parallax across runs</strong>Parallax keeps each run’s first-pass identifications and adds cross-run matches only when the receiving run supplies qualifying evidence. You can see which pass identified a peptide and which supplied its abundance, when measured.</li>
-<li><strong>Separate error estimates for Parallax protein groups</strong>Parallax uses peptide evidence from both passes to assess each protein group against its paired decoy. Pairs with at most one distinct peptide sequence on each side get their own error estimate, even when the same peptide was observed repeatedly.</li>
+<li><strong>Separate error estimates for Parallax protein groups</strong>Parallax uses peptide evidence from both passes to assess each protein group against its paired decoy. Pairs without a second well-supported peptide on either side get their own error estimate, even when the same peptide was observed repeatedly.</li>
 <li><strong>Decoys matched for fragment overlap</strong>Orion measures how much of a target peptide’s library fragment intensity falls at masses shared with an unrelated peptide of similar precursor mass. It favors the shuffle closest to that overlap, giving the target a decoy that can explain a realistic share of its fragment signal.</li>
 <li><strong>Mobility tolerances from held-out peptides</strong>Orion checks its timsTOF mobility predictions against peptide groups left out of the calibration fit. The resulting tolerance sets the scale for scoring how tightly a candidate’s fragments cluster in mobility.</li>
 <li><strong>A noise threshold for distinguishing fragments</strong>When nearly identical peptides elute together on a mobility-calibrated run, Orion compares the fragment evidence specific to each candidate. That comparison can settle the match only if the difference exceeds the noise estimated from fragments the two candidates share.</li>
-<li><strong>Every identification explained, every protein in 3D</strong>Open any precursor to see why it was accepted: its q-value, PEP, the score families that contributed and how closely the trained networks agreed. Open any protein to see its peptide coverage on a matched AlphaFold or PDB structure, with model confidence and secondary structure.</li>
     </ul>
+  </section>
+
+  <section aria-labelledby="start">
+    <h2 id="start">The opening screen</h2>
+    <figure class="shot">
+      <img src="images/orion-opening.webp" width="1600" height="921" loading="lazy" alt="The Orion window as it opens: a starry sky over still water, the name Orion alpha and the constellation Orion standing on the horizon, and below them the buttons New search and Open a result. Under the logo it says: Orion&#x27;s belt points to Sirius, the brightest star of the night.">
+      <figcaption>The screen that Orion opens with. From here you start a new search or open a result. The first time you start it, the stars come out one by one, as they do at the top of this page.</figcaption>
+    </figure>
   </section>
 
   <section aria-labelledby="see">
@@ -264,21 +341,23 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   <section aria-labelledby="requirements">
     <h2 id="requirements">System requirements</h2>
     <ul class="requirements platforms">
-      <li><strong>Desktop program</strong>64-bit Windows 10 or 11 (x64); a processor with AVX2 (Intel or AMD, about 2013 or newer); 32&nbsp;GB memory required, 64&nbsp;GB recommended.
+      <li><strong>Desktop program</strong>Orion is a program for Windows: 64-bit Windows 10 or 11 (x64); a processor with AVX2 (Intel or AMD, about 2013 or newer); 32&nbsp;GB memory required, 64&nbsp;GB recommended.
         <ul class="sub">
-          <li><b>GPU (optional):</b> an NVIDIA GPU speeds up library prediction with the CUDA 12.x and cuDNN 9 runtimes, supplied separately. Prediction also runs on the CPU.</li>
+          <li><b>GPU (optional):</b> an NVIDIA card with 8 GB or more (RTX 20 series, T1000 and newer) speeds up the search. Without one the results are the same.</li>
           <li><b>Graphics:</b> DirectX 11 for the identification viewer's 3D view.</li>
+          <li><b>Disk:</b> an SSD with at least 32 GB of free space for the work folder; a large search needs more.</li>
+          <li><b>Guide:</b> a short one is in the program, under <b>Help</b>.</li>
         </ul></li>
-      <li><strong>Search engine on Linux and macOS</strong>Command line only, reading mzML (any vendor can export to it). This release ships the Windows build; the Linux and macOS builds are coming.</li>
+      <li><strong>License</strong>You may use Orion free of charge for academic, non-profit and government research and for teaching. Any other use needs a separate written license.</li>
     </ul>
   </section>
 
   <section aria-labelledby="updates">
     <h2 id="updates">Updates install themselves</h2>
-    <div class="panel">Orion checks for new releases in the background. Choose <b>Install on restart</b> or <b>Later</b>. Updates wait for this installation’s active searches to finish.</div>
+    <div class="panel">Orion checks for new releases in the background. Choose <b>Install on restart</b> or <b>Later</b>. Orion installs no update while a search is running.</div>
   </section>
 </main>
-<footer>Orion alpha 1.0.0.15 · The package carries its third-party notices.
+<footer>Orion alpha 1.0.0.16 · The package carries its third-party notices.
   <div><nav class="partners" aria-label="Supporting institutions">
     <a class="partner" href="https://portal.fiocruz.br" target="_blank" rel="noopener noreferrer" aria-label="Fiocruz, Fundação Oswaldo Cruz: opens fiocruz.br" data-tip="Fiocruz, Fundação Oswaldo Cruz: opens fiocruz.br"><span class="crop fiocruz"><img src="logos/fiocruz.png" alt="Fiocruz"></span></a>
     <a class="partner cnpq" href="https://www.gov.br/cnpq" target="_blank" rel="noopener noreferrer" aria-label="CNPq, Conselho Nacional de Desenvolvimento Científico e Tecnológico: opens gov.br/cnpq" data-tip="CNPq, Conselho Nacional de Desenvolvimento Científico e Tecnológico: opens gov.br/cnpq"><img src="logos/cnpq.png" alt="CNPq"></a>
