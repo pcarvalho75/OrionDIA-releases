@@ -294,12 +294,7 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   <section aria-labelledby="differs">
     <h2 id="differs">Novelty</h2>
     <ul class="requirements differs">
-<li><strong>Every identification explained, proteins in 3D</strong>Open any precursor to see why it was accepted: its q-value, PEP, the score families that contributed and how closely the trained networks agreed. Open any protein to see its peptide coverage, also on an AlphaFold or PDB structure where one matches its sequence, with model confidence and secondary structure.</li>
-<li><strong>Parallax across runs</strong>Parallax keeps each run’s first-pass identifications and adds cross-run matches only when the receiving run supplies qualifying evidence. You can see which pass identified a peptide and which supplied its abundance, when measured.</li>
-<li><strong>Separate error estimates for Parallax protein groups</strong>Parallax uses peptide evidence from both passes to assess each protein group against its paired decoy. Pairs without a second well-supported peptide on either side get their own error estimate, even when the same peptide was observed repeatedly.</li>
-<li><strong>Decoys matched for fragment overlap</strong>Orion measures how much of a target peptide’s library fragment intensity falls at masses shared with an unrelated peptide of similar precursor mass. It favors the shuffle closest to that overlap, giving the target a decoy that can explain a realistic share of its fragment signal.</li>
-<li><strong>Mobility tolerances from held-out peptides</strong>Orion checks its ion mobility predictions against peptide groups left out of the calibration fit. The resulting tolerance sets the scale for scoring how tightly a candidate’s fragments cluster in mobility.</li>
-<li><strong>A noise threshold for distinguishing fragments</strong>When nearly identical peptides elute together on a mobility-calibrated run, Orion compares the fragment evidence specific to each candidate. That comparison can settle the match only if the difference exceeds the noise estimated from fragments the two candidates share.</li>
+<li><strong>Parallax, instead of match between runs</strong>Match between runs, the way most search engines do it, compares only a peak. Parallax compares whole proteomes first and, with fuzzy logic, gives every signal a probability before it may count in another run. Then the run itself has to show the evidence.</li>
     </ul>
   </section>
 
