@@ -273,11 +273,10 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
 })();
     </script>
     <div class="about">
-      <p class="tagline"><b>Orion alpha 1.0.0.16</b> is a DIA proteomics search engine with a desktop program and result browser for Windows. It reads Thermo Orbitrap and Astral RAW files, Bruker timsTOF diaPASEF .d acquisitions and centroided DIA mzML files (for example from Waters Xevo MRT).</p>
+      <p class="tagline"><b>Orion alpha 1.0.0.16</b> is a DIA proteomics search engine with a desktop program and result browser for Windows.</p>
       <div class="get">
         <a class="download" href="https://github.com/pcarvalho75/OrionDIA-releases/releases/latest/download/OrionDIA-win-Setup.exe">Download Orion alpha 1.0.0.16<small>Windows x64 installer · 383 MB</small></a>
         <p class="meta">Version 1.0.0.16 · Windows x64 · SHA-256 <code class="sha">99852ab4891f77658074b2387c3c74c03e46f7b94a4347bae15846019c9724ff</code></p>
-        <p class="meta">In the middle of a study? Results differ from those of <a href="https://github.com/pcarvalho75/OrionDIA-releases/releases/tag/v1.0.0.15" style="color: inherit">1.0.0.15</a>. Finish the study with the version it began with. <a href="https://github.com/pcarvalho75/OrionDIA-releases/releases/latest" style="color: inherit">Release notes</a></p>
       </div>
     </div>
   </header>
@@ -289,7 +288,7 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
 <li><strong>Parallax across runs</strong>Parallax keeps each run’s first-pass identifications and adds cross-run matches only when the receiving run supplies qualifying evidence. You can see which pass identified a peptide and which supplied its abundance, when measured.</li>
 <li><strong>Separate error estimates for Parallax protein groups</strong>Parallax uses peptide evidence from both passes to assess each protein group against its paired decoy. Pairs without a second well-supported peptide on either side get their own error estimate, even when the same peptide was observed repeatedly.</li>
 <li><strong>Decoys matched for fragment overlap</strong>Orion measures how much of a target peptide’s library fragment intensity falls at masses shared with an unrelated peptide of similar precursor mass. It favors the shuffle closest to that overlap, giving the target a decoy that can explain a realistic share of its fragment signal.</li>
-<li><strong>Mobility tolerances from held-out peptides</strong>Orion checks its timsTOF mobility predictions against peptide groups left out of the calibration fit. The resulting tolerance sets the scale for scoring how tightly a candidate’s fragments cluster in mobility.</li>
+<li><strong>Mobility tolerances from held-out peptides</strong>Orion checks its ion mobility predictions against peptide groups left out of the calibration fit. The resulting tolerance sets the scale for scoring how tightly a candidate’s fragments cluster in mobility.</li>
 <li><strong>A noise threshold for distinguishing fragments</strong>When nearly identical peptides elute together on a mobility-calibrated run, Orion compares the fragment evidence specific to each candidate. That comparison can settle the match only if the difference exceeds the noise estimated from fragments the two candidates share.</li>
     </ul>
   </section>
@@ -298,7 +297,7 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
     <h2 id="see">See every identification</h2>
     <figure class="shot">
       <img src="images/orion-viewer.webp" width="1600" height="1216" loading="lazy" alt="The Orion window, with Orion's logo and name in its title bar and top bar, showing the peptide LVINGNPITIFQER, charge 2+: fragments b3 to b6 and y3 to y12 marked as found on its sequence, a 3D view of each fragment's signal over retention time (14.13 to 14.33 minutes) and m/z (300 to 1400), and a panel explaining why the neural network accepted it (q-value 0.000579).">
-      <figcaption>Orion's own identification viewer, open on the GAPDH peptide LVINGNPITIFQER (2+) in a public 250 pg HeLa run (timsTOF, PRIDE PXD056832). The fragment ions found are marked on the sequence, and each ion's signal is drawn in 3D over retention time and m/z (orange: b ions; blue: y ions; green: the isotopes of the intact peptide). The panel on the right shows why the neural network accepted it.</figcaption>
+      <figcaption>Orion's own identification viewer, open on the GAPDH peptide LVINGNPITIFQER (2+) in a public 250 pg HeLa run (PRIDE PXD056832). The fragment ions found are marked on the sequence, and each ion's signal is drawn in 3D over retention time and m/z (orange: b ions; blue: y ions; green: the isotopes of the intact peptide). The panel on the right shows why the neural network accepted it.</figcaption>
     </figure>
   </section>
 
