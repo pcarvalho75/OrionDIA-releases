@@ -294,7 +294,7 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   <section aria-labelledby="differs">
     <h2 id="differs">Novelty</h2>
     <ul class="requirements differs">
-<li><strong>Parallax, instead of match between runs</strong>Match between runs, the way most search engines do it, compares only a peak. Parallax compares whole proteomes first and, with fuzzy logic, gives every signal a probability before it may count in another run. Then the run itself has to show the evidence.</li>
+<li><strong>Parallax, instead of match between runs</strong>Match between runs, the way most search engines do it, considers only local features of a peak, such as its retention time and mass-to-charge ratio. Parallax first compares full proteomes by fuzzy clustering, and assigns every candidate identification a probability before it may count in another run. Then the run itself has to show the evidence.</li>
     </ul>
   </section>
 
