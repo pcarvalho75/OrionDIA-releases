@@ -69,6 +69,21 @@ h2 { margin: 0 0 22px; font: 600 30px/1.2 var(--display); color: var(--ink); let
 .shot { margin: 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 0 44px rgba(10, 250, 254, .14); }
 .shot figcaption { margin-top: 14px; max-width: 62em; font-size: 17px; line-height: 1.55; color: var(--soft); }
+.tabs { display: none; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.js .tabs { display: flex; }
+.tabs button { font: 600 17px/1.2 var(--display); color: var(--soft); background: rgba(255, 255, 255, .04); border: 1px solid var(--line); border-radius: 999px; padding: 11px 20px; cursor: pointer; transition: color .25s, background .25s, border-color .25s, box-shadow .25s; }
+.tabs button:hover { color: var(--ink); border-color: rgba(10, 250, 254, .45); }
+.tabs button[aria-selected="true"] { color: var(--ink); background: rgba(10, 250, 254, .13); border-color: var(--cyan); box-shadow: 0 0 22px rgba(10, 250, 254, .22); }
+.tabs button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.js .shot[role="tabpanel"] img { aspect-ratio: 1612 / 1114; object-fit: contain; background: #050B1C; }
+.js .shot[role="tabpanel"][hidden] { display: none; }
+.js .shot[role="tabpanel"] { animation: pane .45s ease-out; }
+.shot + .shot { margin-top: 34px; }
+.js .shot + .shot { margin-top: 0; }
+.soon { color: var(--soft); font-size: 16px; margin: 14px 0 0; }
+@keyframes pane { from { opacity: 0; } }
+@media (max-width: 640px) { .tabs button { flex: 1 1 auto; font-size: 16px; padding: 10px 12px; } }
+@media (prefers-reduced-motion: reduce) { .shot[role="tabpanel"] { animation: none !important; } }
 .placeholder { border-style: dashed; border-color: var(--meridian); color: var(--meridian); }
 @property --spin { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .partners { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 22px; padding: 14px 30px;
@@ -299,11 +314,13 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
   </section>
 
   <section aria-labelledby="see">
-    <h2 id="see">See every identification</h2>
-    <figure class="shot">
-      <img src="images/orion-viewer.webp" width="1600" height="1216" loading="lazy" alt="The Orion window, with Orion's logo and name in its title bar and top bar, showing the peptide LVINGNPITIFQER, charge 2+: fragments b3 to b6 and y3 to y12 marked as found on its sequence, a 3D view of each fragment's signal over retention time (14.13 to 14.33 minutes) and m/z (300 to 1400), and a panel explaining why the neural network accepted it (q-value 0.000579).">
-      <figcaption>Orion's own identification viewer, open on the GAPDH peptide LVINGNPITIFQER (2+) in a public 250 pg HeLa run (PRIDE PXD056832). The fragment ions found are marked on the sequence, and each ion's signal is drawn in 3D over retention time and m/z (orange: b ions; blue: y ions; green: the isotopes of the intact peptide). The panel on the right shows why the neural network accepted it.</figcaption>
-    </figure>
+    <h2 id="see">See Orion</h2>
+    <div class="tabs" role="tablist" aria-labelledby="see"><button type="button" role="tab" id="tab-identification" aria-controls="pane-identification" aria-selected="true">One identification</button><button type="button" role="tab" id="tab-search" aria-controls="pane-search" aria-selected="false" tabindex="-1">The search</button><button type="button" role="tab" id="tab-results" aria-controls="pane-results" aria-selected="false" tabindex="-1">The results</button><button type="button" role="tab" id="tab-protein" aria-controls="pane-protein" aria-selected="false" tabindex="-1">One protein</button></div>
+    <figure class="shot" role="tabpanel" id="pane-identification" aria-labelledby="tab-identification"><img src="images/orion-identification.webp" width="1612" height="1114" alt="The peptide LVINGNPITIFQER over a dark lake: the measured signal of each fragment as a mountain of light, a star on every tip, its sequence above, and a panel with the reasons for the identification."><figcaption>Every fragment is a mountain of measured light over retention time and m/z; the whole peptide stands in green behind them. The panel says in plain words why Orion believes it. GAPDH peptide in a public 250 pg HeLa run (PRIDE PXD056832).</figcaption></figure>
+    <figure class="shot" role="tabpanel" id="pane-search" aria-labelledby="tab-search"><img src="images/orion-search.webp" width="1612" height="1114" loading="lazy" alt="A star crosses the night sky over the lake along an arc with five steps: prepare, read and calibrate, score, decide, report. The real Moon stands in the sky."><figcaption>While Orion searches, a star crosses the sky, step by step, under the real Moon of today. When the search ends, it dawns.</figcaption></figure>
+    <figure class="shot" role="tabpanel" id="pane-results" aria-labelledby="tab-results"><img src="images/orion-results.webp" width="1612" height="1114" loading="lazy" alt="A sky of stars, one for each identified precursor, by retention time and m/z. One protein, HSPA5, is chosen: its peptides shine as a constellation, and the list of the proteins stands beside it."><figcaption>Every star is a precursor that Orion identified in this run, at its measured time and mass, as bright as its quantity. Choose a protein, and its peptides light up as a constellation.</figcaption></figure>
+    <figure class="shot" role="tabpanel" id="pane-protein" aria-labelledby="tab-protein"><img src="images/orion-protein.webp" width="1612" height="1114" loading="lazy" alt="The protein HSPA5 from its beginning to its end: over every stretch that Orion has seen stand northern lights, below them its whole sequence with the seen letters bright, and the list of its peptides."><figcaption>A protein from its beginning to its end. Northern lights stand over every piece that Orion has seen, mint where the peptide belongs to this protein alone, violet where other proteins share it. Below, its sequence and its peptides, each one click away from its identification.</figcaption></figure>
+    <p class="soon">These are screens of the coming version.</p>
   </section>
 
   <section aria-labelledby="requirements">
@@ -358,6 +375,16 @@ footer { position: relative; z-index: 1; text-align: center; padding: 48px 20px 
     setTimeout(fall, between(14000, 34000));
   };
   setTimeout(fall, 6000);
+})();
+</script>
+<script>
+// The pictures in tabs: a click, or the arrow keys, Home and End. Without this script they simply stand one below the other.
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs [role="tab"]')], pane = tab => document.getElementById(tab.getAttribute('aria-controls'));
+  if (!tabs.length) return; document.documentElement.classList.add('js');
+  const show = (tab, focus) => { tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; pane(t).hidden = !on; }); if (focus) tab.focus(); };
+  tabs.forEach((tab, i) => { tab.addEventListener('click', () => show(tab)); tab.addEventListener('keydown', e => { const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to === undefined) return; e.preventDefault(); show(tabs[(to + tabs.length) % tabs.length], true); }); });
+  show(tabs[0]);
 })();
 </script>
 </body>
